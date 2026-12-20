@@ -1,0 +1,18 @@
+{
+  "name": "block-reference-interpreter",
+  "displayName": "Block Reference Interpreter",
+  "version": "0.1.0",
+  "description": "Read, expand, search, backlink, plan, and audit Tine / Logseq ((uuid)) block references across single or multi-graph workspaces.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Louis-15",
+    "url": "https://github.com/Louis-15"
+  },
+  "homepage": "https://github.com/Louis-15/antigravity-block-reference-interpreter#readme",
+  "repository": "https://github.com/Louis-15/antigravity-block-reference-interpreter",
+  "suggestedPrompts": [
+    "先列出当前笔记的目录结构，再精读我指定的章节并展开其中的块引用",
+    "查找这个块 UUID 被哪些笔记引用了，带上完整的祖先路径",
+    "帮我把指定笔记里的几个结论块引用到当前段落，写完后审计一遍"
+  ]
+}

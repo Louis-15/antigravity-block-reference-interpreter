@@ -1,0 +1,357 @@
+{
+  "name": "antigravity-block-reference-interpreter",
+  "displayName": "%blockReferenceInterpreter.displayName%",
+  "description": "%blockReferenceInterpreter.description%",
+  "version": "0.1.0",
+  "publisher": "louis-15",
+  "license": "MIT",
+  "icon": "assets/logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Louis-15/antigravity-block-reference-interpreter.git"
+  },
+  "homepage": "https://github.com/Louis-15/antigravity-block-reference-interpreter#readme",
+  "bugs": {
+    "url": "https://github.com/Louis-15/antigravity-block-reference-interpreter/issues"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "tine",
+    "logseq",
+    "block reference",
+    "块引用",
+    "antigravity"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package:vsix": "vsce package --no-dependencies"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "blockReferenceInterpreter.expandCurrentNote",
+        "title": "%blockReferenceInterpreter.command.expandCurrentNote%"
+      },
+      {
+        "command": "blockReferenceInterpreter.expandBlockAtCursor",
+        "title": "%blockReferenceInterpreter.command.expandBlockAtCursor%"
+      },
+      {
+        "command": "blockReferenceInterpreter.expandBlockById",
+        "title": "%blockReferenceInterpreter.command.expandBlockById%"
+      },
+      {
+        "command": "blockReferenceInterpreter.showBacklinksAtCursor",
+        "title": "%blockReferenceInterpreter.command.showBacklinksAtCursor%"
+      },
+      {
+        "command": "blockReferenceInterpreter.showBacklinks",
+        "title": "%blockReferenceInterpreter.command.showBacklinks%"
+      },
+      {
+        "command": "blockReferenceInterpreter.showBacklinksPanel",
+        "title": "%blockReferenceInterpreter.command.showBacklinksPanel%"
+      },
+      {
+        "command": "blockReferenceInterpreter.rebuildIndex",
+        "title": "%blockReferenceInterpreter.command.rebuildIndex%"
+      },
+      {
+        "command": "blockReferenceInterpreter.selectGraphRoot",
+        "title": "%blockReferenceInterpreter.command.selectGraphRoot%"
+      },
+      {
+        "command": "blockReferenceInterpreter.showLog",
+        "title": "%blockReferenceInterpreter.command.showLog%"
+      },
+      {
+        "command": "blockReferenceInterpreter.copyBlockReference",
+        "title": "%blockReferenceInterpreter.command.copyBlockReference%"
+      },
+      {
+        "command": "blockReferenceInterpreter.copyBlockEmbed",
+        "title": "%blockReferenceInterpreter.command.copyBlockEmbed%"
+      },
+      {
+        "command": "blockReferenceInterpreter.insertSoftBreak",
+        "title": "%blockReferenceInterpreter.command.insertSoftBreak%"
+      },
+      {
+        "command": "blockReferenceInterpreter.enterInBlock",
+        "title": "%blockReferenceInterpreter.command.enterInBlock%"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "blockReferenceInterpreter.enterInBlock",
+        "key": "enter",
+        "when": "editorTextFocus && editorLangId == markdown && !editorReadonly && !editorHasSelection && !editorHasMultipleSelections && !suggestWidgetVisible && !inSnippetMode && !inlineSuggestionVisible"
+      },
+      {
+        "command": "blockReferenceInterpreter.insertSoftBreak",
+        "key": "shift+enter",
+        "when": "editorTextFocus && editorLangId == markdown && !editorHasSelection && !suggestWidgetVisible && !inSnippetMode"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "blockReferenceInterpreter.copyBlockReference",
+          "when": "editorLangId == markdown",
+          "group": "blockReference@1"
+        },
+        {
+          "command": "blockReferenceInterpreter.copyBlockEmbed",
+          "when": "editorLangId == markdown",
+          "group": "blockReference@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%blockReferenceInterpreter.configuration.title%",
+      "properties": {
+        "tineBlockRef.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "zh-cn"
+          ],
+          "enumDescriptions": [
+            "%tineBlockRef.language.enum.auto%",
+            "%tineBlockRef.language.enum.en%",
+            "%tineBlockRef.language.enum.zh-cn%"
+          ],
+          "default": "auto",
+          "description": "%tineBlockRef.language%"
+        },
+        "tineBlockRef.graphRoot": {
+          "type": "string",
+          "default": "",
+          "description": "%tineBlockRef.graphRoot%"
+        },
+        "tineBlockRef.graphRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "%tineBlockRef.graphRoots%"
+        },
+        "tineBlockRef.include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "pages/**/*.md",
+            "journals/**/*.md"
+          ],
+          "description": "%tineBlockRef.include%"
+        },
+        "tineBlockRef.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "logseq/**",
+            ".tine-trash/**",
+            "**/bak/**",
+            "**/.recycle/**",
+            "**/node_modules/**",
+            "**/.git/**"
+          ],
+          "description": "%tineBlockRef.exclude%"
+        },
+        "tineBlockRef.maxDepth": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 10,
+          "description": "%tineBlockRef.maxDepth%"
+        },
+        "tineBlockRef.maxOutputChars": {
+          "type": "number",
+          "default": 20000,
+          "minimum": 1000,
+          "description": "%tineBlockRef.maxOutputChars%"
+        },
+        "tineBlockRef.hoverPreviewLines": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "description": "%tineBlockRef.hoverPreviewLines%"
+        },
+        "tineBlockRef.hideProperties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "id",
+            "custom-id",
+            "background-color",
+            "heading",
+            "collapsed",
+            "created-at",
+            "updated-at",
+            "last-modified-at",
+            "query-table",
+            "query-properties",
+            "query-sort-by",
+            "query-sort-desc",
+            "ls-type",
+            "hl-type",
+            "hl-page",
+            "hl-stamp",
+            "hl-color",
+            "logseq.macro-name",
+            "logseq.macro-arguments",
+            "logseq.order-list-type",
+            "logseq.tldraw.page",
+            "logseq.tldraw.shape",
+            "todo",
+            "doing",
+            "now",
+            "later",
+            "done",
+            "card-last-interval",
+            "card-repeats",
+            "card-last-reviewed",
+            "card-next-schedule",
+            "card-ease-factor",
+            "card-last-score"
+          ],
+          "description": "%tineBlockRef.hideProperties%"
+        },
+        "tineBlockRef.inlineRender.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%tineBlockRef.inlineRender.enabled%"
+        },
+        "tineBlockRef.inlineRender.mode": {
+          "type": "string",
+          "enum": [
+            "activeLine",
+            "replace",
+            "append"
+          ],
+          "enumDescriptions": [
+            "%tineBlockRef.inlineRender.mode.enum.activeLine%",
+            "%tineBlockRef.inlineRender.mode.enum.replace%",
+            "%tineBlockRef.inlineRender.mode.enum.append%"
+          ],
+          "default": "activeLine",
+          "description": "%tineBlockRef.inlineRender.mode%"
+        },
+        "tineBlockRef.enterSplitBlock": {
+          "type": "boolean",
+          "default": true,
+          "description": "%tineBlockRef.enterSplitBlock%"
+        },
+        "tineBlockRef.inlineRender.maxTitleLength": {
+          "type": "number",
+          "default": 60,
+          "minimum": 10,
+          "description": "%tineBlockRef.inlineRender.maxTitleLength%"
+        },
+        "tineBlockRef.inlineRender.showMissing": {
+          "type": "boolean",
+          "default": true,
+          "description": "%tineBlockRef.inlineRender.showMissing%"
+        },
+        "tineBlockRef.render.stripHeadingMarks": {
+          "type": "boolean",
+          "default": true,
+          "description": "%tineBlockRef.render.stripHeadingMarks%"
+        },
+        "tineBlockRef.showIndexNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "%tineBlockRef.showIndexNotification%"
+        },
+        "tineBlockRef.backlinks.style": {
+          "type": "string",
+          "enum": [
+            "inline",
+            "lens",
+            "off"
+          ],
+          "enumDescriptions": [
+            "%tineBlockRef.backlinks.style.enum.inline%",
+            "%tineBlockRef.backlinks.style.enum.lens%",
+            "%tineBlockRef.backlinks.style.enum.off%"
+          ],
+          "default": "inline",
+          "description": "%tineBlockRef.backlinks.style%"
+        },
+        "tineBlockRef.backlinks.panel": {
+          "type": "string",
+          "enum": [
+            "html",
+            "text"
+          ],
+          "enumDescriptions": [
+            "%tineBlockRef.backlinks.panel.enum.html%",
+            "%tineBlockRef.backlinks.panel.enum.text%"
+          ],
+          "default": "html",
+          "description": "%tineBlockRef.backlinks.panel%"
+        },
+        "tineBlockRef.backlinks.subtreeLines": {
+          "type": "number",
+          "default": 0,
+          "description": "%tineBlockRef.backlinks.subtreeLines%",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "tineBlockRef.backlinks.itemsPerPage": {
+          "type": "number",
+          "default": 20,
+          "description": "%tineBlockRef.backlinks.itemsPerPage%",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "tineBlockRef.backlinks.pathDepth": {
+          "type": "number",
+          "default": 3,
+          "description": "%tineBlockRef.backlinks.pathDepth%",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[markdown]": {
+        "editor.inlayHints.enabled": "on"
+      }
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.3.2"
+  }
+}

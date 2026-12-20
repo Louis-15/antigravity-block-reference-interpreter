@@ -1,0 +1,10 @@
+node_modules/
+dist/*
+!dist/mcp-server.cjs
+out/
+*.vsix
+*.log
+.DS_Store
+Thumbs.db
+*.code-workspace
+
