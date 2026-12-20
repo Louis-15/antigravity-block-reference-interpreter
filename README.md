@@ -12,7 +12,7 @@
 
 | 形态 | 标识 | 承载能力 |
 |---|---|---|
-| **Antigravity 插件**（MCP + 常驻规则） | `plugin.json`: `block-reference-interpreter`<br>MCP Server: `tine-block-ref` | 8 个 MCP 工具 + 常驻系统规则 `rules/AGENTS.md` + 工作区全图谱预索引 |
+| **Antigravity 插件**（MCP 工具） | `plugin.json`: `block-reference-interpreter`<br>MCP Server: `tine-block-ref` | 8 个 MCP 工具 + 工作区全图谱预索引（**不挂载全局常驻提示词**，AI 协作规则模板见 `docs/block-reference-rules.md`） |
 | **Antigravity IDE 编辑器扩展（`.vsix`）** | `louis-15.antigravity-block-reference-interpreter` | 行内渲染、悬停预览、回车/Shift+Enter、右键复制引用、命令面板、展开全文 Webview、**默认常显 `🔗 N` 反链徽章与反链面板**、工作区多图谱并行索引 |
 
 > ⚠️ **安装前必读（防止与旧版冲突）**：新版 IDE 扩展 ID 为 `louis-15.antigravity-block-reference-interpreter`，与原 VS Code 扩展 `louis-15.block-reference-interpreter` 不同。**安装新版 `.vsix` 前请务必先卸载旧版 `louis-15.block-reference-interpreter`**，避免双扩展同时激活导致行内渲染、反链徽章和回车快捷键重复冲突。
@@ -28,15 +28,26 @@
 ```
 
 脚本会自动：
-1. 将 Antigravity 插件文件（`plugin.json`、`mcp_config.json`、`rules/AGENTS.md`、`assets/logo.png`、`dist/mcp-server.cjs`）安装到 `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter`；
+1. 将 Antigravity 插件文件（`plugin.json`、`mcp_config.json`、`assets/logo.png`、`dist/mcp-server.cjs`）安装到 `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter`（若存在旧版残留的全局 `rules/` 目录也会自动清理）；
 2. 校验并提示 `.vsix` 安装包路径（如需重新构建/打包可加 `-Build` 参数）。
 
 > 提示：`.vsix` 扩展请在 Antigravity IDE 扩展面板中先卸载旧版 `louis-15.block-reference-interpreter`，再通过 **Install from VSIX...** 手动安装。
 
 #### 方式二：手动安装
 
-1. **Antigravity 插件**：将仓库中的 `plugin.json`、`mcp_config.json`、`rules/AGENTS.md`、`assets/logo.png`、`dist/mcp-server.cjs` 复制到 `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter\`，然后在 Antigravity 的 **Customizations / Plugins** 中启用 **Block Reference Interpreter**。
+1. **Antigravity 插件**：将仓库中的 `plugin.json`、`mcp_config.json`、`assets/logo.png`、`dist/mcp-server.cjs` 复制到 `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter\`，然后在 Antigravity 的 **Customizations / Plugins** 中启用 **Block Reference Interpreter**。
 2. **IDE 编辑器扩展**：在扩展面板点击 `...` → **Install from VSIX...**，选择仓库中打包生成的 `antigravity-block-reference-interpreter-*.vsix`。
+
+### AI 协作系统提示词（按工作区按需挂载）
+
+块引用规则仅在 Tine / Logseq 笔记库中需要；为了避免在普通代码仓库中白占 Token 与分散 AI 注意力，**本插件不再随插件目录全局注入 `rules/AGENTS.md`**，规则模板保留在仓库的 [docs/block-reference-rules.md](docs/block-reference-rules.md)。
+
+**使用方法**：
+
+1. 将 `docs/block-reference-rules.md` 复制到笔记工作区的 `.agents/rules/block-reference.md`（可与该工作区已有的 `workspace-rules.md` 并存）；
+2. 保留文件顶部的 YAML frontmatter（`trigger: always_on`），否则 Antigravity 不会将其作为常驻规则加载。
+
+> ⚠️ **多根工作区避坑提示**：与 VS Code 不同，实测在 Antigravity 的多根工作区（Multi-root Workspace）中，**只有第一个工作区文件夹**下的 `.agents/rules/*.md` 会生效，放在第二个及之后文件夹中的规则文件不会被加载。因此请务必将 `block-reference.md` 放到多根工作区**排在第一位**的文件夹的 `.agents/rules/` 目录中。
 
 ### 8 个 MCP 工具一览
 
@@ -71,7 +82,7 @@
 
 A Tine / Logseq block reference interpreter built for **Antigravity**, using a **shared-core, dual-artifact** architecture:
 
-- **Antigravity Plugin** (`plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, `dist/mcp-server.cjs`): provides 8 eager MCP tools (`tine-block-ref`) and always-on collaboration rules with multi-graph pre-indexing.
+- **Antigravity Plugin** (`plugin.json`, `mcp_config.json`, `dist/mcp-server.cjs`): provides 8 eager MCP tools (`tine-block-ref`) with multi-graph pre-indexing. **No global always-on rule is shipped in the plugin directory** to avoid consuming tokens and attention in non-note workspaces; copy [docs/block-reference-rules.md](docs/block-reference-rules.md) (keeping its `trigger: always_on` frontmatter) into `.agents/rules/` of your note workspace. Note: in Antigravity multi-root workspaces, only `.agents/rules/*.md` inside the **first** workspace folder is loaded.
 - **Antigravity IDE Editor Extension** (`louis-15.antigravity-block-reference-interpreter` `.vsix`): provides inline rendering, hover preview, Enter/Shift+Enter outline editing, copy-block-reference commands, full-note expansion webview, **always-visible `🔗 N` backlink badges** (via `[markdown]` `configurationDefaults`), and parallel multi-graph indexing.
 
 > ⚠️ **Important before installing**: Uninstall the legacy VS Code extension `louis-15.block-reference-interpreter` before installing `antigravity-block-reference-interpreter-*.vsix` to avoid duplicate inline decorations, backlink badges, and keybinding conflicts.

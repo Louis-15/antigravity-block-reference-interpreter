@@ -2,8 +2,8 @@
 .SYNOPSIS
     Antigravity Block Reference Interpreter 本地一键安装脚本。
 .DESCRIPTION
-    1. 将 Antigravity MCP 插件（plugin.json、mcp_config.json、rules/AGENTS.md、assets/logo.png、dist/mcp-server.cjs）
-       安装到 %USERPROFILE%\.gemini\config\plugins\block-reference-interpreter；
+    1. 将 Antigravity MCP 插件（plugin.json、mcp_config.json、assets/logo.png、dist/mcp-server.cjs）
+       安装到 %USERPROFILE%\.gemini\config\plugins\block-reference-interpreter（不默认挂载全局系统提示词，避免污染非笔记工作区）；
     2. 检查或可选重新构建/打包 IDE 编辑器扩展 .vsix，并提示用户手动卸载旧版后安装新版 .vsix。
 .PARAMETER Build
     安装前重新执行 npm run build 与 npm run package:vsix。
@@ -39,17 +39,22 @@ if (-not (Test-Path $mcpBundle)) {
 
 Write-Host "[2/3] 正在安装 Antigravity MCP 插件到: $pluginTarget" -ForegroundColor Yellow
 New-Item -ItemType Directory -Force -Path `
-    (Join-Path $pluginTarget 'rules'), `
     (Join-Path $pluginTarget 'assets'), `
     (Join-Path $pluginTarget 'dist') | Out-Null
 
+# 清理旧版可能残留的全局 rules 目录，避免在非笔记工作区重复占用 Token
+$legacyRulesDir = Join-Path $pluginTarget 'rules'
+if (Test-Path $legacyRulesDir) {
+    Remove-Item -Path $legacyRulesDir -Recurse -Force
+}
+
 Copy-Item -Path (Join-Path $repoRoot 'plugin.json') -Destination (Join-Path $pluginTarget 'plugin.json') -Force
 Copy-Item -Path (Join-Path $repoRoot 'mcp_config.json') -Destination (Join-Path $pluginTarget 'mcp_config.json') -Force
-Copy-Item -Path (Join-Path $repoRoot 'rules\AGENTS.md') -Destination (Join-Path $pluginTarget 'rules\AGENTS.md') -Force
 Copy-Item -Path (Join-Path $repoRoot 'assets\logo.png') -Destination (Join-Path $pluginTarget 'assets\logo.png') -Force
 Copy-Item -Path $mcpBundle -Destination (Join-Path $pluginTarget 'dist\mcp-server.cjs') -Force
 
 Write-Host 'Antigravity MCP 插件已安装完成。请在 Antigravity 的 Customizations / Plugins 中启用 Block Reference Interpreter。' -ForegroundColor Green
+Write-Host '提示：AI 协作规则模板位于 docs\block-reference-rules.md，请按需复制到笔记工作区（或公共规则文件夹）的 .agents\rules\ 目录中。' -ForegroundColor DarkGray
 
 Write-Host ''
 Write-Host '[3/3] Antigravity IDE 编辑器扩展（.vsix）安装提醒：' -ForegroundColor Yellow

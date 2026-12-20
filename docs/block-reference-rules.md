@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Tine / Logseq 笔记库块引用（((uuid)) / {{embed ((uuid))}}）的 MCP 工具调用规范、多图谱边界与大纲写作约定。
+---
+
 # Tine / Logseq 笔记库块引用 AI 协作约定
 
 > **触发前提**：本规则仅在当前处理的目录或文件属于 Tine / Logseq 笔记库（包含 `pages/`、`journals/`、`logseq/` 目录，或正文出现 `((uuid))` / `{{embed ((uuid))}}` 块引用）时生效；处理普通代码仓库时无需遵循。
