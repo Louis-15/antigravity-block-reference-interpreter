@@ -17,35 +17,33 @@
 
 > ⚠️ **安装前必读（防止与旧版冲突）**：新版 IDE 扩展 ID 为 `louis-15.antigravity-block-reference-interpreter`，与原 VS Code 扩展 `louis-15.block-reference-interpreter` 不同。**安装新版 `.vsix` 前请务必先卸载旧版 `louis-15.block-reference-interpreter`**，避免双扩展同时激活导致行内渲染、反链徽章和回车快捷键重复冲突。
 
-### 安装方式
+### 安装方式（完整三步）
 
-#### 方式一：本地一键脚本（推荐）
+面向普通用户，直接前往 GitHub **Releases** 页面下载 3 个附件即可完成全部安装（无需克隆仓库；需本机已安装 Node.js）：
 
-在仓库根目录执行 PowerShell 脚本：
+#### 第一步：安装 IDE 编辑器扩展（`.vsix`）
 
-```powershell
-.\scripts\install.ps1
-```
+1. 先卸载旧版 VS Code 扩展 `louis-15.block-reference-interpreter`（如曾安装）；
+2. 在 Antigravity IDE 扩展面板点击右上角 `...` → **Install from VSIX...**，选择下载的 `antigravity-block-reference-interpreter-*.vsix`；
+3. 安装后重载窗口，即可获得行内渲染、悬停预览、反链徽章与回车拆块能力。
 
-脚本会自动：
-1. 将 Antigravity 插件文件（`plugin.json`、`mcp_config.json`、`assets/logo.png`、`dist/mcp-server.cjs`）安装到 `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter`（若存在旧版残留的全局 `rules/` 目录也会自动清理）；
-2. 校验并提示 `.vsix` 安装包路径（如需重新构建/打包可加 `-Build` 参数）。
+#### 第二步：安装 Antigravity MCP 插件（AI 块引用工具）
 
-> 提示：`.vsix` 扩展请在 Antigravity IDE 扩展面板中先卸载旧版 `louis-15.block-reference-interpreter`，再通过 **Install from VSIX...** 手动安装。
+1. 下载 Release 中的 `antigravity-block-reference-interpreter-mcp-*.zip`；
+2. 将压缩包内的文件（`plugin.json`、`mcp_config.json`、`assets/logo.png`、`dist/mcp-server.cjs`）解压到：
+   `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter\`
+   （解压后确保 `plugin.json` 就在该目录第一层，不要多套一层同名文件夹）；
+3. 打开 Antigravity 的 **Customizations / Plugins**，启用 **Block Reference Interpreter**。
 
-#### 方式二：手动安装
+> 开发者若已克隆本仓库，也可以直接运行 `.\scripts\install.ps1` 自动完成本步安装（加 `-Build` 参数可同时重新构建与打包 `.vsix`）。
 
-1. **Antigravity 插件**：将仓库中的 `plugin.json`、`mcp_config.json`、`assets/logo.png`、`dist/mcp-server.cjs` 复制到 `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter\`，然后在 Antigravity 的 **Customizations / Plugins** 中启用 **Block Reference Interpreter**。
-2. **IDE 编辑器扩展**：在扩展面板点击 `...` → **Install from VSIX...**，选择仓库中打包生成的 `antigravity-block-reference-interpreter-*.vsix`。
+#### 第三步：配置 AI 协作系统提示词（按工作区按需挂载）
 
-### AI 协作系统提示词（按工作区按需挂载）
+块引用规则仅在 Tine / Logseq 笔记库中需要；为了避免在普通代码仓库中白占 Token 与分散 AI 注意力，**本插件不再随插件目录全局注入 `rules/AGENTS.md`**。
 
-块引用规则仅在 Tine / Logseq 笔记库中需要；为了避免在普通代码仓库中白占 Token 与分散 AI 注意力，**本插件不再随插件目录全局注入 `rules/AGENTS.md`**，规则模板保留在仓库的 [docs/block-reference-rules.md](docs/block-reference-rules.md)。
-
-**使用方法**：
-
-1. 将 `docs/block-reference-rules.md` 复制到笔记工作区的 `.agents/rules/block-reference.md`（可与该工作区已有的 `workspace-rules.md` 并存）；
-2. 保留文件顶部的 YAML frontmatter（`trigger: always_on`），否则 Antigravity 不会将其作为常驻规则加载。
+1. 下载 Release 中的 `block-reference-rules.md`（或从仓库 [docs/block-reference-rules.md](docs/block-reference-rules.md) 复制）；
+2. 将其放入笔记工作区的 `.agents/rules/block-reference.md`（可与该工作区已有的 `workspace-rules.md` 并存）；
+3. 保留文件顶部的 YAML frontmatter（`trigger: always_on`），否则 Antigravity 不会将其作为常驻规则加载。
 
 > ⚠️ **多根工作区避坑提示**：与 VS Code 不同，实测在 Antigravity 的多根工作区（Multi-root Workspace）中，**只有第一个工作区文件夹**下的 `.agents/rules/*.md` 会生效，放在第二个及之后文件夹中的规则文件不会被加载。因此请务必将 `block-reference.md` 放到多根工作区**排在第一位**的文件夹的 `.agents/rules/` 目录中。
 
@@ -87,14 +85,13 @@ A Tine / Logseq block reference interpreter built for **Antigravity**, using a *
 
 > ⚠️ **Important before installing**: Uninstall the legacy VS Code extension `louis-15.block-reference-interpreter` before installing `antigravity-block-reference-interpreter-*.vsix` to avoid duplicate inline decorations, backlink badges, and keybinding conflicts.
 
-### Quick Start
+### Quick Start (3 Steps)
 
-```powershell
-# Install the Antigravity MCP plugin locally (add -Build to rebuild & package .vsix)
-.\scripts\install.ps1
-```
+Download the 3 assets from GitHub **Releases** (requires Node.js):
 
-Then install the generated `antigravity-block-reference-interpreter-*.vsix` in Antigravity IDE via **Extensions → `...` → Install from VSIX...**, and enable **Block Reference Interpreter** under **Customizations / Plugins**.
+1. **Install IDE Extension (`.vsix`)**: Uninstall legacy `louis-15.block-reference-interpreter` first, then install `antigravity-block-reference-interpreter-*.vsix` via **Extensions → `...` → Install from VSIX...**.
+2. **Install Antigravity MCP Plugin (`.zip`)**: Extract `antigravity-block-reference-interpreter-mcp-*.zip` into `%USERPROFILE%\.gemini\config\plugins\block-reference-interpreter\` (so `plugin.json` sits directly inside that folder), then enable **Block Reference Interpreter** under **Customizations / Plugins**. *(Repo users can alternatively run `.\scripts\install.ps1`.)*
+3. **Add Workspace Rules (Optional, Recommended)**: Copy `block-reference-rules.md` (keeping its `trigger: always_on` frontmatter) into `.agents/rules/block-reference.md` of your note workspace (in multi-root workspaces, place it in the **first** folder).
 
 ### Development Commands
 
