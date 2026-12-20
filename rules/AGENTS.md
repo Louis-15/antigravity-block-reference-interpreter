@@ -85,6 +85,8 @@ blockFind { filePath: "pages/傲娇.md", outline: true }
 - `collapsed::` 只是 UI 折叠状态，`id::` 是块标识，两者都不携带语义。
 - `[[页面名]]` 是页面链接，`[[$red]]==文字==` 是 Tine 的高亮/着色语法，都不是块引用。
 - **一个块可以跨多行**：块首行（`- ` 开头）之后的缩进续行仍属于同一个块；只有再次出现 `- ` 才是子块。代码围栏内的所有行也属于外层块。
+- **多图谱检索与 `graphRoot`**：`blockFind` / `blockRef(blockIds)` / `blockBacklinks` 不传 `graphRoot` 时默认联合检索所有已加载图谱，结果会带 `[图谱名]` 前缀；若用户明确只想查某一个图谱，传入 `graphRoot` 限定范围（传入尚未注册的图谱目录时也会自动即时索引）。
+- **多图谱 `filePath` 消歧**：多图谱同时加载时，不同图谱可能存在同名文件（如 `journals/` 日记或同名 `pages/`）；操作具体文件时优先传**绝对路径**，或显式配合 `graphRoot` 参数，避免命中错误图谱。
 - **多图谱红线**：Tine / Logseq 的 `((uuid))` 仅在**同一图谱内**生效。跨库检索可用 `blockFind` / `blockRef(blockIds)` / `blockBacklinks`，但**严禁跨图谱写入 `((uuid))` 引用**（`blockLink` 也会自动拦截）。
 
 ## 四、整理笔记时的注意事项
