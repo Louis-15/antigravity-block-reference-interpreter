@@ -1,7 +1,7 @@
 {
   "name": "block-reference-interpreter",
   "displayName": "Block Reference Interpreter",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Read, expand, search, backlink, plan, and audit Tine / Logseq ((uuid)) block references across single or multi-graph workspaces.",
   "logo": "assets/logo.png",
   "author": {
