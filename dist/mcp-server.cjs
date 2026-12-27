@@ -3259,8 +3259,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path13) {
-      let input = path13;
+    function removeDotSegments(path18) {
+      let input = path18;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3334,11 +3334,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path13) {
-      if (path13 === "" || path13[0] === "/") {
-        return removeDotSegments(path13);
+    function removeDotSegmentsRelative(path18) {
+      if (path18 === "" || path18[0] === "/") {
+        return removeDotSegments(path18);
       }
-      const segments = path13.split("/");
+      const segments = path18.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -3701,8 +3701,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path13 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path13 && path13 !== "/" ? path13 : void 0;
+        const path18 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path18 && path18 !== "/" ? path18 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -3908,50 +3908,50 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative5, options, skipNormalization) {
+    function resolveComponent(base, relative6, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative5 = parse3(serialize(relative5, options), options);
+        relative6 = parse3(serialize(relative6, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative5.scheme) {
-        target.scheme = relative5.scheme;
-        target.userinfo = relative5.userinfo;
-        target.host = relative5.host;
-        target.port = relative5.port;
-        target.path = removeDotSegments(relative5.path || "");
-        target.query = relative5.query;
+      if (!options.tolerant && relative6.scheme) {
+        target.scheme = relative6.scheme;
+        target.userinfo = relative6.userinfo;
+        target.host = relative6.host;
+        target.port = relative6.port;
+        target.path = removeDotSegments(relative6.path || "");
+        target.query = relative6.query;
       } else {
-        if (relative5.userinfo !== void 0 || relative5.host !== void 0 || relative5.port !== void 0) {
-          target.userinfo = relative5.userinfo;
-          target.host = relative5.host;
-          target.port = relative5.port;
-          target.path = removeDotSegments(relative5.path || "");
-          target.query = relative5.query;
+        if (relative6.userinfo !== void 0 || relative6.host !== void 0 || relative6.port !== void 0) {
+          target.userinfo = relative6.userinfo;
+          target.host = relative6.host;
+          target.port = relative6.port;
+          target.path = removeDotSegments(relative6.path || "");
+          target.query = relative6.query;
         } else {
-          if (!relative5.path) {
+          if (!relative6.path) {
             target.path = base.path;
-            if (relative5.query !== void 0) {
-              target.query = relative5.query;
+            if (relative6.query !== void 0) {
+              target.query = relative6.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative5.path[0] === "/") {
-              target.path = removeDotSegments(relative5.path);
+            if (relative6.path[0] === "/") {
+              target.path = removeDotSegments(relative6.path);
             } else {
               const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
               if (baseHasAuthority && !base.path) {
-                target.path = "/" + relative5.path;
+                target.path = "/" + relative6.path;
               } else if (!base.path) {
-                target.path = relative5.path;
+                target.path = relative6.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative5.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative6.path;
               }
               target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
-            target.query = relative5.query;
+            target.query = relative6.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3959,7 +3959,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative5.fragment;
+      target.fragment = relative6.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -7239,12 +7239,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs6, exportName) {
+    function addFormats(ajv, list, fs7, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs6[f]);
+        ajv.addFormat(f, fs7[f]);
     }
     module2.exports = exports2 = formatsPlugin;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7738,8 +7738,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path13, errorMaps, issueData } = params;
-  const fullPath = [...path13, ...issueData.path || []];
+  const { data, path: path18, errorMaps, issueData } = params;
+  const fullPath = [...path18, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -7855,11 +7855,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path13, key) {
+  constructor(parent, value, path18, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path13;
+    this._path = path18;
     this._key = key;
   }
   get path() {
@@ -11497,10 +11497,10 @@ function assignProp(target, prop, value) {
     configurable: true
   });
 }
-function getElementAtPath(obj, path13) {
-  if (!path13)
+function getElementAtPath(obj, path18) {
+  if (!path18)
     return obj;
-  return path13.reduce((acc, key) => acc?.[key], obj);
+  return path18.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -11820,11 +11820,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path13, issues) {
+function prefixIssues(path18, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path13);
+    iss.path.unshift(path18);
     return iss;
   });
 }
@@ -15237,11 +15237,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path13) {
-  if (path13.length === 0) {
+function getDotPath(path18) {
+  if (path18.length === 0) {
     return "object root";
   }
-  return path13.reduce((acc, seg, index) => {
+  return path18.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -21621,6 +21621,7 @@ var DEFAULT_INCLUDE = ["pages/**/*.md", "journals/**/*.md"];
 var DEFAULT_EXCLUDE = [
   "**/.tine-trash/**",
   "**/logseq/bak/**",
+  "**/outline-assistant/**",
   "**/node_modules/**",
   "**/.git/**"
 ];
@@ -21716,6 +21717,7 @@ function loadMcpConfig(options = {}) {
   const exclude = readStringArray(fileCfg.exclude) ?? [...DEFAULT_EXCLUDE];
   const tabSize = readPositiveInt(fileCfg.tabSize, 4, 1, 16);
   const maxDepth = readPositiveInt(fileCfg.maxDepth, 4, 1, 12);
+  const maxOutputChars = readPositiveInt(fileCfg.maxOutputChars, 2e4, 1e3, 2e5);
   const watchDebounceMs = readPositiveInt(fileCfg.watchDebounceMs, 250, 50, 5e3);
   return {
     dataDir,
@@ -21725,6 +21727,7 @@ function loadMcpConfig(options = {}) {
     exclude,
     tabSize,
     maxDepth,
+    maxOutputChars,
     watchDebounceMs
   };
 }
@@ -21797,14 +21800,89 @@ var path4 = __toESM(require("node:path"));
 
 // src/core/multiGraph.ts
 var path3 = __toESM(require("node:path"));
-function normalizeGraphKey(root, platform = process.platform) {
-  const pathApi = platform === "win32" ? path3.win32 : path3.posix;
-  let normalized = pathApi.normalize(root.trim());
+function getPathApi(platform) {
+  return platform === "win32" ? path3.win32 : path3.posix;
+}
+function stripTrailingSeparators(target, platform) {
+  const pathApi = getPathApi(platform);
+  let normalized = pathApi.normalize(target.trim());
   const parsedRoot = pathApi.parse(normalized).root;
   while (normalized.length > parsedRoot.length && (normalized.endsWith("/") || normalized.endsWith("\\"))) {
     normalized = normalized.slice(0, -1);
   }
+  return normalized;
+}
+function normalizeGraphKey(root, platform = process.platform) {
+  const normalized = stripTrailingSeparators(root, platform);
   return platform === "win32" ? normalized.toLowerCase() : normalized;
+}
+function isPathWithinRoot(filePath, root, platform = process.platform) {
+  const pathApi = getPathApi(platform);
+  const rootKey = normalizeGraphKey(root, platform);
+  const fileKey = normalizeGraphKey(filePath, platform);
+  const rel = pathApi.relative(rootKey, fileKey);
+  return rel === "" || !rel.startsWith("..") && !pathApi.isAbsolute(rel);
+}
+function buildGraphDisplayNameMap(roots, platform = process.platform) {
+  const pathApi = getPathApi(platform);
+  const entries = roots.map((root) => {
+    const clean = stripTrailingSeparators(root, platform);
+    const parsed = pathApi.parse(clean);
+    const rest = clean.slice(parsed.root.length);
+    const segments = rest.split(/[\\/]+/).filter((part) => part.length > 0);
+    return {
+      key: normalizeGraphKey(root, platform),
+      clean,
+      rootPart: parsed.root.replace(/\\/g, "/"),
+      segments,
+      depth: 1
+    };
+  });
+  const labelOf = (entry) => {
+    if (entry.segments.length === 0) {
+      return entry.rootPart || entry.clean.replace(/\\/g, "/");
+    }
+    const count = Math.min(entry.depth, entry.segments.length);
+    const tail = entry.segments.slice(entry.segments.length - count).join("/");
+    if (entry.depth > entry.segments.length) {
+      return `${entry.rootPart}${tail}`;
+    }
+    return tail;
+  };
+  const compareKey = (label) => platform === "win32" ? label.toLowerCase() : label;
+  const maxDepth = Math.max(1, ...entries.map((entry) => entry.segments.length + 1));
+  for (let round = 0; round <= maxDepth; round++) {
+    const groups = /* @__PURE__ */ new Map();
+    for (const entry of entries) {
+      const groupKey = compareKey(labelOf(entry));
+      const list = groups.get(groupKey);
+      if (list) {
+        list.push(entry);
+      } else {
+        groups.set(groupKey, [entry]);
+      }
+    }
+    let widened = false;
+    for (const group of groups.values()) {
+      if (group.length <= 1) {
+        continue;
+      }
+      for (const entry of group) {
+        if (entry.depth <= entry.segments.length) {
+          entry.depth += 1;
+          widened = true;
+        }
+      }
+    }
+    if (!widened) {
+      break;
+    }
+  }
+  const result = /* @__PURE__ */ new Map();
+  for (const entry of entries) {
+    result.set(entry.key, labelOf(entry));
+  }
+  return result;
 }
 
 // src/core/sharedWorkspaceRoots.ts
@@ -21992,6 +22070,9 @@ function parseSourceBlockLine(line) {
     leadingWhitespace: match[1] ?? "",
     content: match[2] ?? ""
   };
+}
+function isSourceBlockLine(line) {
+  return parseSourceBlockLine(line) !== null;
 }
 var ATX_HEADING_REGEX = /^#{1,6}(?:[ \t]+|$)/;
 function isAtxHeadingLine(line) {
@@ -22188,7 +22269,7 @@ var BLOCK_PROPERTY_REGEX = /^\s*[A-Za-z0-9_./-]+::(?:\s|$)/;
 function isBlockPropertyLine(line) {
   return BLOCK_PROPERTY_REGEX.test(line);
 }
-function parseMarkdown(path13, content, options = {}) {
+function parseMarkdown(path18, content, options = {}) {
   const tabSize = options.tabSize ?? 4;
   const lines = splitLines(content);
   const blocks = [];
@@ -22339,7 +22420,7 @@ function parseMarkdown(path13, content, options = {}) {
     }
   }
   return {
-    path: path13,
+    path: path18,
     lines,
     blocks,
     blockAtStartLine,
@@ -22494,49 +22575,49 @@ var GraphIndex = class _GraphIndex {
    * 先精确移除该文件此前贡献的块与引用，再重新解析，
    * 避免「同一个 UUID 被记录了两次」导致重复 ID 误报。
    */
-  updateFile(path13, content) {
-    this.removeFile(path13);
-    this.indexOne(path13, content);
+  updateFile(path18, content) {
+    this.removeFile(path18);
+    this.indexOne(path18, content);
     this.recomputeStats(this.stats.elapsedMs, this.stats.readMs, this.stats.parseMs, this.stats.listMs);
   }
   /** 从索引中移除一个文件贡献的全部数据。 */
-  removeFile(path13) {
-    const previous = this.files.get(path13);
+  removeFile(path18) {
+    const previous = this.files.get(path18);
     if (previous) {
       for (const uuid2 of previous.blocksById.keys()) {
         const locations = this.byId.get(uuid2);
         if (!locations) {
           continue;
         }
-        const remaining = locations.filter((location) => location.path !== path13);
+        const remaining = locations.filter((location) => location.path !== path18);
         if (remaining.length > 0) {
           this.byId.set(uuid2, remaining);
         } else {
           this.byId.delete(uuid2);
         }
       }
-      this.files.delete(path13);
+      this.files.delete(path18);
     }
-    const previousRefs = this.refsByFile.get(path13);
+    const previousRefs = this.refsByFile.get(path18);
     if (previousRefs) {
       for (const uuid2 of new Set(previousRefs.map((hit) => hit.uuid))) {
         const records = this.refsById.get(uuid2);
         if (!records) {
           continue;
         }
-        const remaining = records.filter((record2) => record2.path !== path13);
+        const remaining = records.filter((record2) => record2.path !== path18);
         if (remaining.length > 0) {
           this.refsById.set(uuid2, remaining);
         } else {
           this.refsById.delete(uuid2);
         }
       }
-      this.refsByFile.delete(path13);
+      this.refsByFile.delete(path18);
     }
   }
   /** 解析并写入单个文件。 */
-  indexOne(path13, content) {
-    this.commitParsedFile(parseMarkdown(path13, content, { tabSize: this.tabSize }));
+  indexOne(path18, content) {
+    this.commitParsedFile(parseMarkdown(path18, content, { tabSize: this.tabSize }));
   }
   /**
    * 把一个已解析的文件写入索引。
@@ -22545,21 +22626,21 @@ var GraphIndex = class _GraphIndex {
    * 而把「写索引」留到按顺序提交阶段——写索引本身是纯内存操作，不需要并发。
    */
   commitParsedFile(parsed) {
-    const path13 = parsed.path;
-    this.files.set(path13, parsed);
+    const path18 = parsed.path;
+    this.files.set(path18, parsed);
     for (const [uuid2, indexes] of parsed.blocksById) {
       const locations = this.byId.get(uuid2) ?? [];
       for (const blockIndex of indexes) {
-        locations.push({ path: path13, blockIndex });
+        locations.push({ path: path18, blockIndex });
       }
       this.byId.set(uuid2, locations);
     }
     const hits = parsed.references;
     if (hits.length > 0) {
-      this.refsByFile.set(path13, hits);
+      this.refsByFile.set(path18, hits);
       for (const hit of hits) {
         const records = this.refsById.get(hit.uuid) ?? [];
-        records.push({ path: path13, hit });
+        records.push({ path: path18, hit });
         this.refsById.set(hit.uuid, records);
       }
     }
@@ -22635,8 +22716,8 @@ var GraphIndex = class _GraphIndex {
     return entries;
   }
   /** 取某文件的解析结果。 */
-  getParsedFile(path13) {
-    return this.files.get(path13);
+  getParsedFile(path18) {
+    return this.files.get(path18);
   }
   /** 列出全部已索引文件路径。 */
   listFiles() {
@@ -22899,14 +22980,14 @@ var FsIndexService = class {
   }
   /** 判断一个绝对路径是否符合本图谱的 include/exclude 索引规则。 */
   isTrackedPath(absolutePath) {
-    const relative5 = path6.relative(this.graphRoot, absolutePath).replace(/\\/g, "/");
-    if (relative5.startsWith("..") || path6.isAbsolute(relative5)) {
+    const relative6 = path6.relative(this.graphRoot, absolutePath).replace(/\\/g, "/");
+    if (relative6.startsWith("..") || path6.isAbsolute(relative6)) {
       return false;
     }
-    if (!this.include.some((pattern) => matchSimpleGlob(relative5, pattern))) {
+    if (!this.include.some((pattern) => matchSimpleGlob(relative6, pattern))) {
       return false;
     }
-    return !this.exclude.some((pattern) => matchSimpleGlob(relative5, pattern));
+    return !this.exclude.some((pattern) => matchSimpleGlob(relative6, pattern));
   }
   /** 释放文件监听器与防抖定时器。 */
   dispose() {
@@ -23265,12 +23346,12 @@ var GraphManager = class {
    * - 多图谱：`[图谱文件夹名] pages/foo.md`
    */
   formatDisplayPath(absolutePath, graphRoot) {
-    const relative5 = path8.relative(graphRoot, absolutePath).replace(/\\/g, "/");
+    const relative6 = path8.relative(graphRoot, absolutePath).replace(/\\/g, "/");
     if (this.graphs.size <= 1) {
-      return relative5;
+      return relative6;
     }
     const graphName = path8.basename(graphRoot);
-    return `[${graphName}] ${relative5}`;
+    return `[${graphName}] ${relative6}`;
   }
   /**
    * 统一解析工具入参的 `filePath`（支持绝对路径、相对路径、`file://` URI 与可选 `graphRoot`）。
@@ -23696,7 +23777,112 @@ var bundle_l10n_zh_cn_default = {
   "Block copied, but this block starts with a code fence: id:: was placed after the closing fence. Logseq may not recognize it.": "\u5DF2\u590D\u5236\uFF0C\u4F46\u8FD9\u4E2A\u5757\u9996\u884C\u662F\u4EE3\u7801\u56F4\u680F\uFF1Aid:: \u653E\u5728\u95ED\u5408\u56F4\u680F\u4E4B\u540E\uFF0CLogseq \u53EF\u80FD\u4E0D\u8BC6\u522B\u3002",
   "Block copied. Note: id:: was added and the file was saved.": "\u5DF2\u590D\u5236\u3002\u6CE8\u610F\uFF1A\u5DF2\u8865\u4E0A id:: \u5E76\u4FDD\u5B58\u6587\u4EF6\u3002",
   "[Copy] Added id:: at {0}:{1} and copied the reference": "[\u590D\u5236] \u5DF2\u5728 {0}:{1} \u8865\u4E0A id:: \u5E76\u590D\u5236\u5F15\u7528",
-  "Block reference index built across {0} graphs: {1} files / {2} blocks with ID / {3} references ({4}s)": "\u5757\u5F15\u7528\u7D22\u5F15\u5DF2\u5EFA\u7ACB\uFF08{0} \u4E2A\u56FE\u8C31\uFF09\uFF1A{1} \u4E2A\u6587\u4EF6 / {2} \u4E2A\u5E26 ID \u5757 / {3} \u5904\u5F15\u7528\uFF08{4}s\uFF09"
+  "Block reference index built across {0} graphs: {1} files / {2} blocks with ID / {3} references ({4}s)": "\u5757\u5F15\u7528\u7D22\u5F15\u5DF2\u5EFA\u7ACB\uFF08{0} \u4E2A\u56FE\u8C31\uFF09\uFF1A{1} \u4E2A\u6587\u4EF6 / {2} \u4E2A\u5E26 ID \u5757 / {3} \u5904\u5F15\u7528\uFF08{4}s\uFF09",
+  'Graph root "{0}" is not loaded. Currently indexed graph roots:\n  - {1}': "\u56FE\u8C31\u6839\u76EE\u5F55\u300C{0}\u300D\u672A\u52A0\u8F7D\u3002\u5F53\u524D\u5DF2\u7D22\u5F15\u7684\u56FE\u8C31\u6839\u76EE\u5F55\uFF1A\n  - {1}",
+  'Path "{0}" is outside the specified graph root "{1}".': "\u8DEF\u5F84\u300C{0}\u300D\u4E0D\u5728\u6307\u5B9A\u7684\u56FE\u8C31\u6839\u76EE\u5F55\u300C{1}\u300D\u5185\u3002",
+  "Cannot read file: {0}\nCheck that the path is correct. Currently indexed graph roots:\n  - {1}": "\u65E0\u6CD5\u8BFB\u53D6\u6587\u4EF6\uFF1A{0}\n\u8BF7\u68C0\u67E5\u8DEF\u5F84\u662F\u5426\u6B63\u786E\u3002\u5F53\u524D\u5DF2\u7D22\u5F15\u7684\u56FE\u8C31\u6839\u76EE\u5F55\uFF1A\n  - {1}",
+  'Relative path "{0}" matches files in multiple graphs. Pass an absolute path or specify graphRoot to disambiguate:\n{1}': "\u76F8\u5BF9\u8DEF\u5F84\u300C{0}\u300D\u540C\u65F6\u547D\u4E2D\u4E86\u591A\u4E2A\u56FE\u8C31\u91CC\u7684\u6587\u4EF6\uFF0C\u8BF7\u4F20\u5165\u7EDD\u5BF9\u8DEF\u5F84\u6216\u6307\u5B9A graphRoot \u6D88\u6B67\uFF1A\n{1}",
+  'Cannot find "{0}" in any indexed graph. Check the path or pass an absolute path. Currently indexed graph roots:\n  - {1}': "\u5728\u4EFB\u4F55\u5DF2\u7D22\u5F15\u56FE\u8C31\u4E2D\u90FD\u627E\u4E0D\u5230\u300C{0}\u300D\u3002\u8BF7\u68C0\u67E5\u8DEF\u5F84\u6216\u4F20\u5165\u7EDD\u5BF9\u8DEF\u5F84\u3002\u5F53\u524D\u5DF2\u7D22\u5F15\u7684\u56FE\u8C31\u6839\u76EE\u5F55\uFF1A\n  - {1}",
+  "[Index] Multi-graph summary ({0} graphs, wall {1}ms): {2}": "[\u7D22\u5F15] \u591A\u56FE\u8C31\u6C47\u603B\uFF08{0} \u4E2A\u56FE\u8C31\uFF0C\u603B\u8017\u65F6 {1}ms\uFF09\uFF1A{2}",
+  "Note: UUID `{0}` exists in another loaded graph ({1}). Tine / Logseq does not render cross-graph references.": "\u63D0\u793A\uFF1AUUID `{0}` \u5B58\u5728\u4E8E\u53E6\u4E00\u4E2A\u5DF2\u52A0\u8F7D\u56FE\u8C31\uFF08{1}\uFF09\u4E2D\u3002Tine / Logseq \u4E0D\u4F1A\u8DE8\u56FE\u8C31\u6E32\u67D3\u5F15\u7528\u3002",
+  "No Tine graph is currently indexed.": "\u5F53\u524D\u6CA1\u6709\u5DF2\u7D22\u5F15\u7684 Tine \u56FE\u8C31\u3002",
+  "No block or backlink found for `{0}` across loaded graphs ({1}).": "\u5728\u6240\u6709\u5DF2\u52A0\u8F7D\u56FE\u8C31\uFF08{1}\uFF09\u4E2D\u5747\u672A\u627E\u5230\u5757\u6216\u53CD\u5411\u94FE\u63A5 `{0}`\u3002",
+  "Refused cross-graph link: destination ({0}) and target ({1}) belong to different graphs. Tine / Logseq does not support cross-graph `((uuid))` references, so writing it would create a dead link.": "\u5DF2\u62D2\u7EDD\u8DE8\u56FE\u8C31\u5F15\u7528\uFF1A\u843D\u70B9\uFF08{0}\uFF09\u4E0E\u76EE\u6807\uFF08{1}\uFF09\u5C5E\u4E8E\u4E0D\u540C\u56FE\u8C31\u3002Tine / Logseq \u539F\u751F\u4E0D\u652F\u6301\u8DE8\u56FE\u8C31 `((uuid))` \u5F15\u7528\uFF0C\u5199\u5165\u4F1A\u4EA7\u751F\u6B7B\u94FE\u3002",
+  "[Tools] Registered 8 AI tools: readBlock / readNote / findBacklinks / newId / findBlocks / makeRef / link / checkRefs": "[\u5DE5\u5177] \u5DF2\u6CE8\u518C 8 \u4E2A AI \u5DE5\u5177\uFF1AreadBlock / readNote / findBacklinks / newId / findBlocks / makeRef / link / checkRefs",
+  "outline mode needs a filePath: pass the note you want the outline of, for example `pages/some-note.md`.": "outline \u6A21\u5F0F\u9700\u8981 filePath \u53C2\u6570\uFF1A\u8BF7\u4F20\u5165\u8981\u67E5\u770B\u76EE\u5F55\u7684\u7B14\u8BB0\u8DEF\u5F84\uFF0C\u4F8B\u5982 `pages/some-note.md`\u3002",
+  "Listing the outline of {0}": "\u6B63\u5728\u5217\u51FA {0} \u7684\u76EE\u5F55",
+  "Cannot read file: {0}": "\u65E0\u6CD5\u8BFB\u53D6\u6587\u4EF6\uFF1A{0}",
+  "Outline of {0}: {1} entries, {2} block references in total.": "{0} \u7684\u76EE\u5F55\uFF1A\u5171 {1} \u9879\uFF0C{2} \u5904\u5757\u5F15\u7528\u3002",
+  "This note has no headings and no blocks to list.": "\u8FD9\u7BC7\u7B14\u8BB0\u6CA1\u6709\u53EF\u5217\u51FA\u7684\u6807\u9898\u6216\u5757\u3002",
+  "Format: `startLine\u2013endLine  # level title  N references`. Pass the range to `#blockRef` (filePath + startLine + endLine) to read just that section.": "\u683C\u5F0F\uFF1A`\u8D77\u59CB\u884C\u2013\u7ED3\u675F\u884C  # \u5C42\u7EA7 \u6807\u9898  \u5F15\u7528\u6570`\u3002\u628A\u884C\u8303\u56F4\u4F20\u7ED9 `#blockRef`\uFF08filePath + startLine + endLine\uFF09\u5373\u53EF\u53EA\u8BFB\u90A3\u4E00\u8282\u3002",
+  "This note has many headings, so only the top levels are listed. To see deeper levels, call again with `outlineDepth: 3` (or 4).": "\u8FD9\u7BC7\u7B14\u8BB0\u6807\u9898\u8F83\u591A\uFF0C\u5DF2\u4EC5\u5217\u51FA\u9876\u5C42\u5C42\u7EA7\u3002\u5982\u9700\u67E5\u770B\u66F4\u6DF1\u5C42\u7EA7\uFF0C\u8BF7\u52A0\u4F20 `outlineDepth: 3`\uFF08\u6216 4\uFF09\u3002",
+  "No valid block UUID received. Pass an ID such as `66c73a56-ddda-44d2-80dd-009e44406fd4`, or pass filePath + startLine to read a line range.": "\u672A\u6536\u5230\u6709\u6548\u7684\u5757 UUID\u3002\u8BF7\u4F20\u5165\u5F62\u5982 `66c73a56-ddda-44d2-80dd-009e44406fd4` \u7684 ID\uFF0C\u6216\u4F20\u5165 filePath + startLine \u6309\u884C\u8303\u56F4\u8BFB\u53D6\u3002",
+  "from line {0}": "\u4ECE\u7B2C {0} \u884C\u8D77",
+  "Reading {0} lines {1}": "\u6B63\u5728\u8BFB\u53D6 {0} \u7B2C {1} \u884C",
+  "The requested start line ({0}) is outside this note; it has {1} lines.": "\u8BF7\u6C42\u7684\u8D77\u59CB\u884C\uFF08{0}\uFF09\u8D85\u51FA\u8FD9\u7BC7\u7B14\u8BB0\u7684\u8303\u56F4\uFF1B\u8BE5\u6587\u4EF6\u5171 {1} \u884C\u3002",
+  "The requested range ({0}\u2013{1}) is outside this note; it has {2} lines.": "\u8BF7\u6C42\u7684\u884C\u8303\u56F4\uFF08{0}\u2013{1}\uFF09\u8D85\u51FA\u8FD9\u7BC7\u7B14\u8BB0\u7684\u8303\u56F4\uFF1B\u8BE5\u6587\u4EF6\u5171 {2} \u884C\u3002",
+  "{0} lines {1}\u2013{2} ({3} lines){4}\n{5} block references in this range; expanded {6}.": "{0} \u7B2C {1}\u2013{2} \u884C\uFF08\u5171 {3} \u884C\uFF09{4}\n\u8BE5\u8303\u56F4\u5185\u5171 {5} \u5904\u5757\u5F15\u7528\uFF0C\u5DF2\u5C55\u5F00 {6} \u5904\u3002",
+  ", widened to whole blocks": "\uFF08\u5DF2\u5BF9\u9F50\u5230\u5B8C\u6574\u5757\uFF09",
+  "Some references were not expanded because of the output budget. Call blockRef with their UUIDs, or narrow the range.": "\u90E8\u5206\u5F15\u7528\u56E0\u8F93\u51FA\u9884\u7B97\u672A\u5C55\u5F00\u3002\u8BF7\u7528 blockRef \u6309 UUID \u8BFB\u53D6\uFF0C\u6216\u7F29\u5C0F\u884C\u8303\u56F4\u3002",
+  "({0} child blocks, {1} chars)": "\uFF08{0} \u4E2A\u5B50\u5757\uFF0C{1} \u5B57\u7B26\uFF09",
+  "This note contains no block references.": "\u8FD9\u7BC7\u7B14\u8BB0\u4E0D\u542B\u4EFB\u4F55\u5757\u5F15\u7528\u3002",
+  "Every reference is listed below with its target block first line and size. To read any of them in full, call `blockRef` with the UUID \u2014 or read a section directly with `blockRef` (filePath + startLine + endLine).": "\u4E0B\u65B9\u5217\u51FA\u4E86\u6BCF\u5904\u5F15\u7528\u7684\u76EE\u6807\u9996\u884C\u4E0E\u89C4\u6A21\u3002\u5982\u9700\u5B8C\u6574\u9605\u8BFB\uFF0C\u8BF7\u7528 `blockRef` \u4F20 UUID \u8BFB\u53D6\uFF0C\u6216\u7528 `blockRef`\uFF08filePath + startLine + endLine\uFF09\u6309\u8282\u8BFB\u53D6\u3002",
+  "## Block reference summary\n\n{0}": "## \u5757\u5F15\u7528\u6458\u8981\n\n{0}",
+  '\u26A0 {0} of {1} references are shown; the rest was cut by the output limit. Call `blockNote` with `mode: "list"` for the complete list, or read sections with `blockRef` (filePath + startLine + endLine).': '\u26A0 \u4EC5\u663E\u793A\u4E86 {1} \u5904\u5F15\u7528\u4E2D\u7684 {0} \u5904\uFF0C\u5176\u4F59\u88AB\u8F93\u51FA\u4E0A\u9650\u622A\u65AD\u3002\u53EF\u8C03\u7528 `blockNote`\uFF08`mode: "list"`\uFF09\u83B7\u53D6\u5B8C\u6574\u6E05\u5355\uFF0C\u6216\u7528 `blockRef`\uFF08filePath + startLine + endLine\uFF09\u6309\u8282\u8BFB\u53D6\u3002',
+  "[Tools] Registered 10 AI tools: readBlock / readNote / findBacklinks / newId / findBlocks / makeRef / link / checkRefs / tagList / noteFind": "[\u5DE5\u5177] \u5DF2\u6CE8\u518C 10 \u4E2A AI \u5DE5\u5177\uFF1AreadBlock / readNote / findBacklinks / newId / findBlocks / makeRef / link / checkRefs / tagList / noteFind",
+  "Listing tags, MOCs, and checking configuration trees": "\u6B63\u5728\u5217\u51FA\u6807\u7B7E\u3001\u76EE\u5F55\u9875\u5E76\u4F53\u68C0\u914D\u7F6E\u6811",
+  "Listing tags and registered MOCs": "\u6B63\u5728\u5217\u51FA\u6807\u7B7E\u4E0E\u5DF2\u767B\u8BB0\u76EE\u5F55\u9875",
+  'Finding notes related to "{0}"': "\u6B63\u5728\u67E5\u627E\u4E0E\u300C{0}\u300D\u76F8\u5173\u7684\u7B14\u8BB0",
+  'Searching inside MOC "{0}"': "\u6B63\u5728\u76EE\u5F55\u9875\u300C{0}\u300D\u5185\u68C0\u7D22",
+  "Finding notes across the graph": "\u6B63\u5728\u8DE8\u7B14\u8BB0\u68C0\u7D22",
+  'Refused cross-graph query: relatedTo "{0}" belongs to graph "{1}", while inMoc "{2}" is in another graph ({3}).': "\u5DF2\u62D2\u7EDD\u8DE8\u56FE\u8C31\u67E5\u8BE2\uFF1ArelatedTo\u300C{0}\u300D\u5C5E\u4E8E\u56FE\u8C31\u300C{1}\u300D\uFF0C\u800C inMoc\u300C{2}\u300D\u4F4D\u4E8E\u5176\u4ED6\u56FE\u8C31\uFF08{3}\uFF09\u3002",
+  'Note or concept bridge "{0}" was not found in any scoped graph.': "\u5728\u5F53\u524D\u4F5C\u7528\u57DF\u56FE\u8C31\u4E2D\u5747\u672A\u627E\u5230\u7B14\u8BB0\u6216\u6982\u5FF5\u6865\u6881\u300C{0}\u300D\u3002",
+  'MOC page "{0}" was not found in any scoped graph.': "\u5728\u5F53\u524D\u4F5C\u7528\u57DF\u56FE\u8C31\u4E2D\u5747\u672A\u627E\u5230\u76EE\u5F55\u9875\u300C{0}\u300D\u3002",
+  '"{0}" matches notes in multiple graphs. Please pass `graphRoot` to disambiguate:\n{1}': "\u300C{0}\u300D\u540C\u65F6\u547D\u4E2D\u4E86\u591A\u4E2A\u56FE\u8C31\u91CC\u7684\u7B14\u8BB0\uFF0C\u8BF7\u4F20\u5165 `graphRoot` \u6D88\u6B67\uFF1A\n{1}",
+  "Valid notes: {0}, tagged: {1}.": "\u6709\u6548\u7B14\u8BB0\uFF1A{0} \u7BC7\uFF0C\u5DF2\u6253\u6807\uFF1A{1} \u7BC7\u3002",
+  "### Tag Outline": "### \u6807\u7B7E\u5927\u7EB2",
+  "(no tags found)": "\uFF08\u672A\u53D1\u73B0\u6807\u7B7E\uFF09",
+  "no topic page": "\u65E0\u540C\u540D\u9875",
+  "placeholder page": "\u7A7A\u5360\u4F4D\u9875",
+  "... ({0} more tag(s) omitted; increase limit to view all)": "\u2026\uFF08\u53E6\u6709 {0} \u4E2A\u6807\u7B7E\u672A\u5C55\u793A\uFF1B\u8C03\u5927 limit \u67E5\u770B\u5168\u90E8\uFF09",
+  "### Registered MOC Outline (for `inMoc`)": "### \u603B\u5165\u53E3\u4E0E\u5DF2\u767B\u8BB0\u76EE\u5F55\u9875\u5927\u7EB2\uFF08\u4F9B `inMoc` \u4F7F\u7528\uFF09",
+  "(no outline-assistant/moc-tree.md configured; pass any note name to `inMoc` for a single-level view)": "\uFF08\u5C1A\u672A\u914D\u7F6E outline-assistant/moc-tree.md\uFF1B\u53EF\u4F20\u4EFB\u610F\u7B14\u8BB0\u540D\u7ED9 `inMoc` \u505A\u5355\u5C42\u67E5\u9605\uFF09",
+  index: "\u603B\u5165\u53E3",
+  "### Health Check": "### \u914D\u7F6E\u4F53\u68C0",
+  "Unregistered tags ({0}): {1}": "\u672A\u767B\u8BB0\u6807\u7B7E\uFF08{0}\uFF09\uFF1A{1}",
+  "Dangling tags in tag-tree.md ({0}): {1}": "tag-tree.md \u4E2D\u60AC\u7A7A\u6807\u7B7E\uFF08{0}\uFF09\uFF1A{1}",
+  "Notes missing parent tags ({0}): {1}": "\u53EA\u5E26\u5B50\u4E0D\u5E26\u7236\uFF08{0} \u5904\uFF09\uFF1A{1}",
+  'Suspected bad separators ({0}): {1} (use full-width comma "\uFF0C" to separate multiple tags; if it is one valid tag, register it in tag-tree.md to exempt it)': "\u7591\u4F3C\u8BEF\u7528\u5206\u9694\u7B26\uFF08{0}\uFF09\uFF1A{1}\uFF08\u591A\u6807\u7B7E\u8BF7\u7528\u5168\u89D2 `\uFF0C` \u5206\u9694\uFF1B\u82E5\u8FD9\u662F\u5355\u4E2A\u5408\u6CD5\u6807\u7B7E\uFF0C\u8BF7\u5728 `tag-tree.md` \u4E2D\u767B\u8BB0\u8C41\u514D\uFF09",
+  "Case mismatches ({0}): {1}": "\u5927\u5C0F\u5199\u5DEE\u5F02\uFF08{0}\uFF09\uFF1A{1}",
+  "Tag tree cycles: {0}": "\u6807\u7B7E\u6811\u5B58\u5728\u73AF\uFF1A{0}",
+  "Missing index:: page in moc-tree.md: {0}": "moc-tree.md \u7684 index:: \u9875\u9762\u4E0D\u5B58\u5728\uFF1A{0}",
+  "Missing pages in moc-tree.md ({0}): {1}": "moc-tree.md \u4E2D\u9875\u9762\u4E0D\u5B58\u5728\uFF08{0}\uFF09\uFF1A{1}",
+  "MOC tree cycles: {0}": "\u76EE\u5F55\u6811\u5B58\u5728\u73AF\uFF1A{0}",
+  "No issues found.": "\u672A\u53D1\u73B0\u95EE\u9898\u3002",
+  "(output exceeded the {0} character limit; try lowering `limit` or specifying `graphRoot`)": "\uFF08\u8F93\u51FA\u8D85\u8FC7 {0} \u5B57\u7B26\u4E0A\u9650\uFF0C\u5DF2\u6309\u5B8C\u6574\u6761\u76EE\u6536\u53E3\uFF1B\u53EF\u8C03\u5C0F `limit` \u6216\u6307\u5B9A `graphRoot`\uFF09",
+  "(empty MOC)": "\uFF08\u7A7A\u76EE\u5F55\u9875\uFF09",
+  "{0} concept link(s)": "{0} \u4E2A\u6982\u5FF5\u6865\u6881",
+  "{0} note(s)": "{0} \u7BC7",
+  MOC: "\u76EE\u5F55\u9875",
+  "same-name topic page": "\u540C\u540D\u4E3B\u9898\u9875",
+  'MOC \xB7 {0} entries, pass inMoc: "{1}" for skeleton': '\u76EE\u5F55\u9875 \xB7 \u542B {0} \u6761\uFF0C\u53EF\u4F20 inMoc: "{1}" \u770B\u9AA8\u67B6',
+  "unregistered, {0} outlinks": "\u672A\u767B\u8BB0\uFF0C\u51FA\u94FE {0} \u7BC7",
+  "tree mount": "\u76EE\u5F55\u6811\u6302\u8F7D",
+  "also at {0} other place(s)": "\u53E6\u89C1 {0} \u5904",
+  "Topic first-block preview: {0}": "\u4E3B\u9898\u9875\u9996\u5757\u9884\u89C8\uFF1A{0}",
+  "Missing terms: {0}": "\u7F3A\u5C11\u8BCD\uFF1A{0}",
+  "Please pass at least one filter to #noteFind:": "\u8BF7\u81F3\u5C11\u5411 #noteFind \u4F20\u5165\u4E00\u4E2A\u7B5B\u9009\u6761\u4EF6\uFF1A",
+  "`inMoc` (optionally with `query` / `tags`) \u2014 browse or search within a registered MOC.": "`inMoc`\uFF08\u53EF\u9009\u53E0\u52A0 `query` / `tags`\uFF09\u2014 \u67E5\u770B\u76EE\u5F55\u9AA8\u67B6\u6216\u5728\u76EE\u5F55\u6811\u5185\u5206\u5C42\u68C0\u7D22\u3002",
+  "`relatedTo` (note name/path or concept bridge) \u2014 find linked notes, cross-note block refs, siblings, shared tags & concept bridges.": "`relatedTo`\uFF08\u7B14\u8BB0\u540D/\u8DEF\u5F84\u6216\u6982\u5FF5\u6865\u6881\u540D\uFF09\u2014 \u67E5\u627E\u4E92\u94FE\u3001\u8DE8\u9875\u5757\u5F15\u7528\u3001\u540C\u8282\u5144\u5F1F\u3001\u5171\u4EAB\u6807\u7B7E\u4E0E\u5171\u4EAB\u6982\u5FF5\u6865\u3002",
+  '`tags` (strictly front-matter `tags::`, with `tagMode: "all" | "any"` and `includeChildren`).': '`tags`\uFF08\u4E25\u683C\u53EA\u67E5\u524D\u8A00\u533A `tags::`\uFF0C\u652F\u6301 `tagMode: "all" | "any"` \u4E0E `includeChildren`\uFF09\u3002',
+  "`query` (space-separated short terms, co-occurrence ranked).": "`query`\uFF08\u7A7A\u683C\u5206\u9694\u77ED\u8BCD\uFF0C\u6309\u540C\u533A\u5171\u73B0\u6392\u5E8F\uFF09\u3002",
+  "No matching result.": "\u672A\u627E\u5230\u5339\u914D\u7ED3\u679C\u3002",
+  'MOC skeleton for "{0}":': "\u76EE\u5F55\u9875\u300C{0}\u300D\u9AA8\u67B6\uFF1A",
+  'Concept bridge "[[{0}]]" (no page file yet) is referenced by {1} note(s), showing first {2}:': "\u6982\u5FF5\u6865\u6881\u300C[[{0}]]\u300D\uFF08\u672A\u5EFA\u9875\uFF09\u5171\u88AB {1} \u7BC7\u7B14\u8BB0\u5F15\u7528\uFF0C\u5F53\u524D\u663E\u793A\u524D {2} \u7BC7\uFF1A",
+  'Concept bridge "[[{0}]]" (no page file yet) is referenced by {1} note(s):': "\u6982\u5FF5\u6865\u6881\u300C[[{0}]]\u300D\uFF08\u672A\u5EFA\u9875\uFF09\u88AB {1} \u7BC7\u7B14\u8BB0\u5F15\u7528\uFF1A",
+  'Direct relations to "{0}" inside MOC "{1}": {2}, showing first {3}.': "\u300C{0}\u300D\u5728\u76EE\u5F55\u9875\u300C{1}\u300D\u5185\u7684\u76F4\u63A5\u5173\u8054\u5171 {2} \u7BC7\uFF0C\u5F53\u524D\u663E\u793A\u524D {3} \u7BC7\u3002",
+  'Direct relations to "{0}" inside MOC "{1}": {2}.': "\u300C{0}\u300D\u5728\u76EE\u5F55\u9875\u300C{1}\u300D\u5185\u7684\u76F4\u63A5\u5173\u8054\uFF1A{2} \u7BC7\u3002",
+  'Notes related to "{0}": {1}, showing first {2} (increase `limit` or add filters to narrow down).': "\u4E0E\u300C{0}\u300D\u76F8\u5173\u7684\u7B14\u8BB0\u5171 {1} \u7BC7\uFF0C\u5F53\u524D\u663E\u793A\u524D {2} \u7BC7\uFF08\u53EF\u8C03\u5927 `limit` \u6216\u589E\u52A0\u7B5B\u9009\u6761\u4EF6\uFF09\u3002",
+  'Notes related to "{0}": {1}.': "\u4E0E\u300C{0}\u300D\u76F8\u5173\u7684\u7B14\u8BB0\uFF1A{1} \u7BC7\u3002",
+  "Belongs to MOC: {0}": "\u6240\u5C5E\u9886\u57DF\u76EE\u5F55\uFF1A{0}",
+  "This note appears isolated (no links, block refs, MOC siblings, shared tags, or concept bridges). Try `query` instead.": "\u8BE5\u7B14\u8BB0\u76EE\u524D\u8F83\u5B64\u7ACB\uFF08\u65E0\u94FE\u63A5\u3001\u5757\u5F15\u7528\u3001\u76EE\u5F55\u5144\u5F1F\u3001\u5171\u4EAB\u6807\u7B7E\u6216\u6982\u5FF5\u6865\uFF09\uFF0C\u5EFA\u8BAE\u6539\u7528 `query` \u68C0\u7D22\u3002",
+  'Fewer than 3 direct relations found. Skeleton of "{0}" is attached below:': "\u76F4\u63A5\u5173\u8054\u4E0D\u8DB3 3 \u7BC7\uFF0C\u5DF2\u987A\u624B\u9644\u4E0A\u76EE\u5F55\u9875\u300C{0}\u300D\u7684\u7CBE\u7B80\u9AA8\u67B6\uFF1A",
+  "Found {0} note(s){1}, showing first {2} (increase `limit` or add filters to narrow down).": "\u627E\u5230 {0} \u7BC7\u7B14\u8BB0{1}\uFF0C\u5F53\u524D\u663E\u793A\u524D {2} \u7BC7\uFF08\u53EF\u8C03\u5927 `limit` \u6216\u589E\u52A0\u7B5B\u9009\u6761\u4EF6\uFF09\u3002",
+  "Found {0} note(s){1}.": "\u627E\u5230 {0} \u7BC7\u7B14\u8BB0{1}\u3002",
+  ' inside MOC "{0}"': "\uFF08\u76EE\u5F55\u9875\u300C{0}\u300D\u5185\uFF09",
+  'Note: the starting MOC page "{0}" itself also matches the query in its body.': "\u63D0\u793A\uFF1A\u8D77\u70B9\u76EE\u5F55\u9875\u300C{0}\u300D\u81EA\u8EAB\u6B63\u6587\u4E5F\u547D\u4E2D\u4E86\u67E5\u8BE2\u8BCD\u3002",
+  "Note: MOC traversal hit the 500-node budget; add more keywords or lower `maxMocDepth`.": "\u63D0\u793A\uFF1A\u76EE\u5F55\u9012\u5F52\u5DF2\u8FBE 500 \u8282\u70B9\u9884\u7B97\u4E0A\u9650\uFF1B\u8BF7\u52A0\u8BCD\u7F29\u5708\u6216\u8C03\u5C0F `maxMocDepth`\u3002",
+  "Matching concept bridges:": "\u547D\u4E2D\u7684\u6982\u5FF5\u6865\u6881\uFF1A",
+  "concept bridge \xB7 {0} ref(s)": "\u6982\u5FF5\u6865\u6881 \xB7 {0} \u7BC7\u5F15\u7528",
+  "short note \xB7 {0} chars": "\u77ED\u9875 \xB7 {0} \u5B57",
+  "no page file yet": "\u672A\u5EFA\u9875",
+  "Concept bridge ({0}, referenced by {1} note(s)); direct references are ranked first.": "\u6982\u5FF5\u6865\u6881\uFF08{0}\uFF0C\u88AB {1} \u7BC7\u7B14\u8BB0\u5F15\u7528\uFF09\uFF1B\u76F4\u63A5\u5F15\u7528\u5B83\u7684\u7B14\u8BB0\u5DF2\u7F6E\u9876\u3002",
+  "{0} ref(s)": "{0} \u7BC7\u5F15\u7528",
+  "No exact matches found.": "\u672A\u627E\u5230\u5B8C\u5168\u5339\u914D\u7684\u7B14\u8BB0\u3002",
+  "Did you mean tag(s): {0}?": "\u4F60\u662F\u4E0D\u662F\u60F3\u67E5\u6807\u7B7E\uFF1A{0}\uFF1F",
+  "Partial matches (consider splitting Chinese terms with spaces):": "\u4EC5\u547D\u4E2D\u90E8\u5206\u8BCD\u7684\u5019\u9009\uFF08\u5EFA\u8BAE\u7528\u7A7A\u683C\u62C6\u77ED\u8BCD\uFF09\uFF1A",
+  "({0} more note(s) matched only via ancestor MOC name; add keywords to narrow down.)": "\uFF08\u53E6\u6709 {0} \u7BC7\u4EC5\u56E0\u7956\u5148\u76EE\u5F55\u540D\u7EE7\u627F\u547D\u4E2D\uFF0C\u5EFA\u8BAE\u52A0\u8BCD\u7F29\u5708\u6216\u67E5\u770B\u76EE\u5F55\u9AA8\u67B6\u3002\uFF09",
+  "(output exceeded the {0} character limit; try lowering `limit` or adding filters)": "\uFF08\u8F93\u51FA\u8D85\u8FC7 {0} \u5B57\u7B26\u4E0A\u9650\uFF0C\u5DF2\u6309\u5B8C\u6574\u6761\u76EE\u6536\u53E3\uFF1B\u53EF\u8C03\u5C0F `limit` \u6216\u589E\u52A0\u7B5B\u9009\u6761\u4EF6\uFF09"
 };
 
 // src/core/i18n.ts
@@ -24078,12 +24264,12 @@ function renderBacklinkReport(report, options = {}) {
     if (truncatedByTotal) {
       break;
     }
-    const relative5 = toDisplayPath(group.path, options.graphRoot);
+    const relative6 = toDisplayPath(group.path, options.graphRoot);
     const pageName = group.pageName ?? toPageName(group.path);
     lines.push(
       t("## {0}", pageName),
       "",
-      t("`{0}` \xB7 {1} references", relative5, group.count),
+      t("`{0}` \xB7 {1} references", relative6, group.count),
       ""
     );
     const shown = maxItems === void 0 ? group.items : group.items.slice(0, maxItems);
@@ -24226,15 +24412,15 @@ function buildBacklinkReport(index, uuid2, options = {}) {
     }
   }
   const groups = [];
-  for (const [path13, fileEntries] of byFile) {
-    const parsed = index.getParsedFile(path13);
+  for (const [path18, fileEntries] of byFile) {
+    const parsed = index.getParsedFile(path18);
     if (!parsed) {
       continue;
     }
     const items = mergeHits(parsed, fileEntries, options).sort((a, b) => a.line - b.line);
     groups.push({
-      path: path13,
-      pageName: getPageTitle(parsed) ?? toPageName(path13),
+      path: path18,
+      pageName: getPageTitle(parsed) ?? toPageName(path18),
       items,
       count: items.length
     });
@@ -24312,6 +24498,61 @@ function findUuidInOtherGraphs(manager, currentGraphRoot, uuid2) {
     }
   }
   return hits;
+}
+async function resolveScopedGraphsForMcp(manager, graphRoot) {
+  await manager.ensureGraphs();
+  const trimmed = typeof graphRoot === "string" ? graphRoot.trim() : "";
+  if (!trimmed) {
+    return { graphs: manager.getGraphs() };
+  }
+  const isPureName = !/[\\/:]/.test(trimmed) && !trimmed.startsWith(".");
+  if (isPureName) {
+    const loaded2 = manager.getGraphs();
+    const targetLower = trimmed.toLowerCase();
+    const matches = loaded2.filter(
+      (graph) => path9.basename(graph.graphRoot).toLowerCase() === targetLower
+    );
+    if (matches.length === 1) {
+      return { graphs: matches };
+    }
+    if (matches.length > 1) {
+      const list = matches.map((g) => `  - ${g.graphRoot}`).join("\n");
+      return {
+        error: t(
+          '"{0}" matches notes in multiple graphs. Please pass `graphRoot` to disambiguate:\n{1}',
+          trimmed,
+          list
+        )
+      };
+    }
+    if (loaded2.length === 0) {
+      return { error: t("No Tine graph is currently indexed.") };
+    }
+    return {
+      error: t(
+        'Graph root "{0}" is not loaded. Currently indexed graph roots:\n  - {1}',
+        trimmed,
+        loaded2.map((g) => g.graphRoot).join("\n  - ")
+      )
+    };
+  }
+  const resolved = await manager.ensureGraphs(trimmed);
+  if (resolved.length > 0) {
+    return { graphs: resolved };
+  }
+  const loaded = manager.getGraphs();
+  if (loaded.length === 0) {
+    return {
+      error: t("No Tine graph is currently indexed.")
+    };
+  }
+  return {
+    error: t(
+      'Graph root "{0}" is not loaded. Currently indexed graph roots:\n  - {1}',
+      trimmed,
+      loaded.map((g) => g.graphRoot).join("\n  - ")
+    )
+  };
 }
 
 // src/mcp/tools/blockBacklinks.ts
@@ -24911,7 +25152,7 @@ function buildOwnLineIndex(parsed) {
 }
 function buildDefinitionMap(parsed, index) {
   const map = /* @__PURE__ */ new Map();
-  const addFile = (path13, file) => {
+  const addFile = (path18, file) => {
     for (const [uuid2, blockIndexes] of file.blocksById) {
       const list = map.get(uuid2) ?? [];
       for (const blockIndex of blockIndexes) {
@@ -24921,7 +25162,7 @@ function buildDefinitionMap(parsed, index) {
         }
         const firstLine = file.lines[block.startLine] ?? "";
         list.push({
-          path: path13,
+          path: path18,
           blockIndex,
           startLine: block.startLine,
           implicit: parseSourceBlockLine(firstLine) === null,
@@ -24932,13 +25173,13 @@ function buildDefinitionMap(parsed, index) {
     }
   };
   addFile(parsed.path, parsed);
-  for (const path13 of index.listFiles()) {
-    if (path13 === parsed.path) {
+  for (const path18 of index.listFiles()) {
+    if (path18 === parsed.path) {
       continue;
     }
-    const file = index.getParsedFile(path13);
+    const file = index.getParsedFile(path18);
     if (file) {
-      addFile(path13, file);
+      addFile(path18, file);
     }
   }
   return map;
@@ -25227,8 +25468,8 @@ function searchBlocks(index, options) {
   const limit = Math.max(1, Math.min(options.limit ?? 10, 200));
   const paths = options.filePath ? [options.filePath] : [.../* @__PURE__ */ new Set([...index.listFiles(), ...options.overrides?.keys() ?? []])];
   const candidates = [];
-  for (const path13 of paths) {
-    const parsed = options.overrides?.get(path13) ?? index.getParsedFile(path13);
+  for (const path18 of paths) {
+    const parsed = options.overrides?.get(path18) ?? index.getParsedFile(path18);
     if (!parsed) {
       continue;
     }
@@ -25267,7 +25508,7 @@ function searchBlocks(index, options) {
       const uuid2 = block.id;
       const invalidId = anyId && !uuid2 ? anyId : void 0;
       candidates.push({
-        path: path13,
+        path: path18,
         blockIndex,
         startLine: block.startLine,
         title,
@@ -26155,8 +26396,8 @@ function buildExpandedNoteWithBudget(input, options) {
 // src/core/resolve.ts
 var DEFAULT_MAX_DEPTH2 = 3;
 var DEFAULT_MAX_CHARS = 2e4;
-function shortenPath(path13) {
-  const normalized = path13.replace(/\\/g, "/");
+function shortenPath(path18) {
+  const normalized = path18.replace(/\\/g, "/");
   const parts = normalized.split("/");
   if (parts.length <= 2) {
     return normalized;
@@ -26798,11 +27039,2508 @@ async function readByLineRange(ctx, input) {
   return mcpText(truncateText(parts.join("\n"), DEFAULT_MAX_OUTPUT_CHARS + 600));
 }
 
+// src/mcp/tools/noteFind.ts
+var path16 = __toESM(require("node:path"));
+
+// src/core/noteLinks.ts
+var path14 = __toESM(require("node:path"));
+
+// src/core/noteSignals.ts
+var path13 = __toESM(require("node:path"));
+
+// src/core/pageTags.ts
+var PAGE_TAGS_LINE_REGEX = /^\s*tags::[ \t]*(.*)$/i;
+var SUSPECTED_BAD_SEPARATOR_REGEX = /[、;；|\s]+/;
+function normalizeTagName(raw) {
+  let value = raw.trim();
+  while (value.length >= 2 && (value.startsWith('"') && value.endsWith('"') || value.startsWith("'") && value.endsWith("'"))) {
+    value = value.slice(1, -1).trim();
+  }
+  if (value.startsWith("#")) {
+    value = value.replace(/^#+/, "").trim();
+  }
+  while (value.startsWith("[[") && value.endsWith("]]") && value.length > 4) {
+    value = value.slice(2, -2).trim();
+  }
+  if (value.startsWith("#")) {
+    value = value.replace(/^#+/, "").trim();
+  }
+  return value.trim();
+}
+function toTagKey(tag) {
+  return normalizeTagName(tag).toLowerCase();
+}
+function splitTagValue(rawValue) {
+  const parts = rawValue.split(/[,，]/);
+  const result = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const part of parts) {
+    const normalized = normalizeTagName(part);
+    if (!normalized) {
+      continue;
+    }
+    const key = normalized.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    result.push(normalized);
+  }
+  return result;
+}
+function parsePageTags(parsed) {
+  const result = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const line of parsed.pageProperties) {
+    const match = PAGE_TAGS_LINE_REGEX.exec(line);
+    if (!match) {
+      continue;
+    }
+    const value = match[1] ?? "";
+    for (const tag of splitTagValue(value)) {
+      const key = tag.toLowerCase();
+      if (seen.has(key)) {
+        continue;
+      }
+      seen.add(key);
+      result.push(tag);
+    }
+  }
+  return result;
+}
+function hasSuspectedBadSeparator(tag, knownTagKeys) {
+  const normalized = normalizeTagName(tag);
+  if (!normalized) {
+    return false;
+  }
+  if (knownTagKeys && knownTagKeys.has(normalized.toLowerCase())) {
+    return false;
+  }
+  return SUSPECTED_BAD_SEPARATOR_REGEX.test(normalized);
+}
+
+// src/core/noteSignals.ts
+var ASSISTANT_DIR_NAME = "outline-assistant";
+var signalCache = /* @__PURE__ */ new WeakMap();
+function isAssistantConfigPath(filePath, graphRoot, platform = process.platform) {
+  if (graphRoot) {
+    if (!isPathWithinRoot(filePath, graphRoot, platform)) {
+      return false;
+    }
+    const pathApi = platform === "win32" ? path13.win32 : path13.posix;
+    const rel = pathApi.relative(
+      platform === "win32" ? graphRoot.toLowerCase() : graphRoot,
+      platform === "win32" ? filePath.toLowerCase() : filePath
+    ).replace(/\\/g, "/").toLowerCase();
+    return rel === ASSISTANT_DIR_NAME || rel.startsWith(`${ASSISTANT_DIR_NAME}/`);
+  }
+  const normalized = filePath.replace(/\\/g, "/").toLowerCase();
+  return normalized.includes(`/${ASSISTANT_DIR_NAME}/`) || normalized.startsWith(`${ASSISTANT_DIR_NAME}/`);
+}
+function normalizePageKey(name) {
+  return name.trim().replace(/___/g, "/").replace(/\\/g, "/").toLowerCase();
+}
+function extractFileStem(filePath) {
+  const base = path13.basename(filePath);
+  const withoutExt = base.toLowerCase().endsWith(".md") ? base.slice(0, -3) : base;
+  return withoutExt.replace(/___/g, "/");
+}
+function cleanBreadcrumbText(text) {
+  return stripReferenceMarks(text).replace(/\[\[\s*[$_][A-Za-z0-9_-]+\s*\]\]\s*==([\s\S]*?)==/g, "$1").replace(/\[\[\s*[$_][A-Za-z0-9_-]+\s*\]\]/g, "").replace(/\[\[([^[\]]+)\]\]/g, (_, inner) => {
+    const pipeIdx = inner.indexOf("|");
+    if (pipeIdx >= 0) {
+      return inner.slice(pipeIdx + 1).trim();
+    }
+    const hashIdx = inner.indexOf("#");
+    return (hashIdx >= 0 ? inner.slice(0, hashIdx) : inner).trim();
+  }).replace(/==([^=]+)==/g, "$1").replace(/\s+/g, " ").trim();
+}
+function parseWikiTarget(rawInner) {
+  let target = rawInner.trim();
+  if (!target || target.startsWith("$") || target.startsWith("_") || target.startsWith("#")) {
+    return void 0;
+  }
+  const pipeIdx = target.indexOf("|");
+  if (pipeIdx >= 0) {
+    target = target.slice(0, pipeIdx).trim();
+  }
+  const hashIdx = target.indexOf("#");
+  if (hashIdx >= 0) {
+    target = target.slice(0, hashIdx).trim();
+  }
+  if (!target || target.startsWith("$") || target.startsWith("_")) {
+    return void 0;
+  }
+  return target;
+}
+function extractInlineNote(line, afterIndex) {
+  const rest = line.slice(afterIndex).trim();
+  if (!rest) {
+    return void 0;
+  }
+  const parenMatch = /^[（(]([^）)]+)[）)]/.exec(rest);
+  if (parenMatch && parenMatch[1]) {
+    return parenMatch[1].trim();
+  }
+  if (rest.startsWith("[[") || rest.startsWith("((")) {
+    return void 0;
+  }
+  const cleaned = cleanBreadcrumbText(rest.replace(/^[:：—–-]+\s*/, ""));
+  return cleaned && cleaned.length <= 60 ? cleaned : void 0;
+}
+function detectSystemPage(pageProperties) {
+  for (const line of pageProperties) {
+    const idx = line.indexOf("::");
+    if (idx <= 0) {
+      continue;
+    }
+    const key = normalizePropertyKey(line.slice(0, idx));
+    const value = line.slice(idx + 2).trim().toLowerCase();
+    if ((key === "tine/favorites" || key === "tine.tag-table") && value === "true") {
+      return true;
+    }
+  }
+  return false;
+}
+function detectPlaceholder(parsed) {
+  if (parsed.blocks.length === 0) {
+    return true;
+  }
+  for (const block of parsed.blocks) {
+    const firstLine = block.ownLines[0] ?? "";
+    const info = parseSourceBlockLine(firstLine);
+    if (info) {
+      if (info.content.trim().length > 0) {
+        return false;
+      }
+    } else if (!isBlankLine(firstLine)) {
+      return false;
+    }
+    for (let i = 1; i < block.ownLines.length; i++) {
+      if (!isBlankLine(block.ownLines[i] ?? "")) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+var DEFAULT_BODY_SKIP_PROPS = buildHiddenPropertySet([
+  ...DEFAULT_HIDDEN_PROPERTIES,
+  "id",
+  "collapsed",
+  "heading"
+]);
+function computeBodyCharCount(parsed, isPlaceholder) {
+  if (isPlaceholder) {
+    return 0;
+  }
+  let total = 0;
+  let fence = null;
+  for (const block of parsed.blocks) {
+    for (const rawLine of block.ownLines) {
+      if (fence) {
+        if (isClosingFence(rawLine, fence)) {
+          fence = null;
+        }
+        continue;
+      }
+      const opening = getOpeningFenceState(rawLine);
+      if (opening) {
+        fence = opening;
+        continue;
+      }
+      if (isBlankLine(rawLine)) {
+        continue;
+      }
+      const propMatch = /^\s*([A-Za-z0-9_./-]+)::(?:\s|$)/.exec(rawLine);
+      if (propMatch && propMatch[1] && DEFAULT_BODY_SKIP_PROPS.has(normalizePropertyKey(propMatch[1]))) {
+        continue;
+      }
+      const stripped = rawLine.replace(/^[ \t]*-[ \t]*/, "").replace(/\[\[\s*[$_][A-Za-z0-9_-]+\s*\]\]/g, "").replace(/==/g, "").replace(/\s+/g, "");
+      total += stripped.length;
+    }
+  }
+  return total;
+}
+function buildLineToBlockIndex(parsed) {
+  const map = new Array(parsed.lines.length).fill(-1);
+  for (let i = 0; i < parsed.blocks.length; i++) {
+    const block = parsed.blocks[i];
+    if (!block) {
+      continue;
+    }
+    for (let offset = 0; offset < block.ownLines.length; offset++) {
+      const lineNum = block.startLine + offset;
+      if (lineNum >= 0 && lineNum < map.length) {
+        map[lineNum] = i;
+      }
+    }
+  }
+  return map;
+}
+function getFileNoteSignals(parsed) {
+  const cached2 = signalCache.get(parsed);
+  if (cached2) {
+    return cached2;
+  }
+  const wikiLinks = [];
+  const lineToBlock = buildLineToBlockIndex(parsed);
+  let fence = null;
+  for (let lineNum = 0; lineNum < parsed.lines.length; lineNum++) {
+    const line = parsed.lines[lineNum] ?? "";
+    if (fence) {
+      if (isClosingFence(line, fence)) {
+        fence = null;
+      }
+      continue;
+    }
+    const opening = getOpeningFenceState(line);
+    if (opening) {
+      fence = opening;
+      continue;
+    }
+    let pos = 0;
+    while (pos < line.length) {
+      if (line[pos] === "`") {
+        pos = skipInlineCodeSpan(line, pos);
+        continue;
+      }
+      if (line[pos] === "[" && line[pos + 1] === "[") {
+        const closeIdx = line.indexOf("]]", pos + 2);
+        if (closeIdx === -1) {
+          break;
+        }
+        const inner = line.slice(pos + 2, closeIdx);
+        if (!inner.includes("[")) {
+          const targetName = parseWikiTarget(inner);
+          if (targetName) {
+            wikiLinks.push({
+              targetName,
+              targetKey: normalizePageKey(targetName),
+              line: lineNum,
+              blockIndex: lineToBlock[lineNum] ?? -1,
+              note: extractInlineNote(line, closeIdx + 2)
+            });
+          }
+        }
+        pos = closeIdx + 2;
+        continue;
+      }
+      pos += 1;
+    }
+  }
+  const refUuids = /* @__PURE__ */ new Set();
+  for (const ref of parsed.references) {
+    refUuids.add(ref.uuid.toLowerCase());
+  }
+  const isPlaceholder = detectPlaceholder(parsed);
+  const signals = {
+    tags: parsePageTags(parsed),
+    title: getPageTitle(parsed),
+    wikiLinks,
+    refUuids,
+    isPlaceholder,
+    bodyCharCount: computeBodyCharCount(parsed, isPlaceholder),
+    isSystemPage: detectSystemPage(parsed.pageProperties),
+    fileStem: extractFileStem(parsed.path)
+  };
+  signalCache.set(parsed, signals);
+  return signals;
+}
+
+// src/core/noteLinks.ts
+var CONCEPT_BRIDGE_MIN_REFS = 3;
+var CONCEPT_BRIDGE_MAX_BODY_CHARS = 150;
+function addEdge(map, from, to) {
+  let set = map.get(from);
+  if (!set) {
+    set = /* @__PURE__ */ new Set();
+    map.set(from, set);
+  }
+  set.add(to);
+}
+function buildGraphLinkSnapshot(graphRoot, index, overrides, filterFile) {
+  const mergedFiles = /* @__PURE__ */ new Map();
+  for (const filePath of index.listFiles()) {
+    if (isAssistantConfigPath(filePath, graphRoot)) {
+      continue;
+    }
+    const parsed = index.getParsedFile(filePath);
+    if (parsed) {
+      mergedFiles.set(normalizeGraphKey(filePath), parsed);
+    }
+  }
+  if (overrides) {
+    for (const [filePath, parsed] of overrides.entries()) {
+      if (isAssistantConfigPath(filePath, graphRoot)) {
+        continue;
+      }
+      if (filterFile && !filterFile(filePath)) {
+        continue;
+      }
+      mergedFiles.set(normalizeGraphKey(filePath), parsed);
+    }
+  }
+  const pagesByKey = /* @__PURE__ */ new Map();
+  const pageNameMap = /* @__PURE__ */ new Map();
+  for (const [pathKey2, parsed] of mergedFiles.entries()) {
+    const signals = getFileNoteSignals(parsed);
+    const pageName = signals.title || signals.fileStem;
+    const page = {
+      path: parsed.path,
+      pathKey: pathKey2,
+      parsed,
+      signals,
+      pageName,
+      isValidNote: !signals.isPlaceholder && !signals.isSystemPage
+    };
+    pagesByKey.set(pathKey2, page);
+    const stemKey = normalizePageKey(signals.fileStem);
+    const rawBase = path14.basename(parsed.path);
+    const rawStemKey = (rawBase.toLowerCase().endsWith(".md") ? rawBase.slice(0, -3) : rawBase).toLowerCase();
+    const relKey = path14.relative(graphRoot, parsed.path).replace(/\\/g, "/").toLowerCase();
+    if (!pageNameMap.has(stemKey)) {
+      pageNameMap.set(stemKey, pathKey2);
+    }
+    if (!pageNameMap.has(rawStemKey)) {
+      pageNameMap.set(rawStemKey, pathKey2);
+    }
+    if (signals.title) {
+      const titleKey = normalizePageKey(signals.title);
+      if (!pageNameMap.has(titleKey)) {
+        pageNameMap.set(titleKey, pathKey2);
+      }
+    }
+    pageNameMap.set(relKey, pathKey2);
+    pageNameMap.set(pathKey2, pathKey2);
+  }
+  const uuidOwners = /* @__PURE__ */ new Map();
+  for (const [pathKey2, page] of pagesByKey.entries()) {
+    for (const uuid2 of page.parsed.blocksById.keys()) {
+      addEdge(uuidOwners, uuid2.toLowerCase(), pathKey2);
+    }
+  }
+  const outLinks = /* @__PURE__ */ new Map();
+  const inLinks = /* @__PURE__ */ new Map();
+  const ghostConcepts = /* @__PURE__ */ new Map();
+  const ghostConceptInLinks = /* @__PURE__ */ new Map();
+  const pageGhostConcepts = /* @__PURE__ */ new Map();
+  const pageRefOut = /* @__PURE__ */ new Map();
+  const pageRefIn = /* @__PURE__ */ new Map();
+  for (const [sourceKey, page] of pagesByKey.entries()) {
+    for (const link of page.signals.wikiLinks) {
+      const targetPathKey = pageNameMap.get(link.targetKey);
+      if (targetPathKey) {
+        if (targetPathKey !== sourceKey) {
+          addEdge(outLinks, sourceKey, targetPathKey);
+          addEdge(inLinks, targetPathKey, sourceKey);
+        }
+      } else {
+        if (!ghostConcepts.has(link.targetKey)) {
+          ghostConcepts.set(link.targetKey, link.targetName);
+        }
+        addEdge(ghostConceptInLinks, link.targetKey, sourceKey);
+        addEdge(pageGhostConcepts, sourceKey, link.targetKey);
+      }
+    }
+    for (const uuid2 of page.signals.refUuids) {
+      const owners = uuidOwners.get(uuid2);
+      if (!owners) {
+        continue;
+      }
+      for (const targetKey of owners) {
+        if (targetKey !== sourceKey) {
+          addEdge(pageRefOut, sourceKey, targetKey);
+          addEdge(pageRefIn, targetKey, sourceKey);
+        }
+      }
+    }
+  }
+  const conceptBridges = /* @__PURE__ */ new Map();
+  const conceptBridgeInLinks = /* @__PURE__ */ new Map();
+  const pageConceptBridges = /* @__PURE__ */ new Map();
+  const pageToConceptBridgeKey = /* @__PURE__ */ new Map();
+  const registerBridge = (info, owners) => {
+    conceptBridges.set(info.bridgeKey, info);
+    conceptBridgeInLinks.set(info.bridgeKey, owners);
+    for (const ownerKey of owners) {
+      addEdge(pageConceptBridges, ownerKey, info.bridgeKey);
+    }
+    if (info.pathKey) {
+      pageToConceptBridgeKey.set(info.pathKey, info.bridgeKey);
+    }
+  };
+  for (const [conceptKey, owners] of ghostConceptInLinks.entries()) {
+    if (owners.size === 0) {
+      continue;
+    }
+    registerBridge(
+      {
+        bridgeKey: `c:${conceptKey}`,
+        display: ghostConcepts.get(conceptKey) ?? conceptKey,
+        status: "missing",
+        refCount: owners.size,
+        bodyCharCount: 0
+      },
+      owners
+    );
+  }
+  for (const [pathKey2, page] of pagesByKey.entries()) {
+    if (page.signals.isSystemPage) {
+      continue;
+    }
+    const owners = inLinks.get(pathKey2);
+    if (!owners || owners.size === 0) {
+      continue;
+    }
+    const isPlaceholderBridge = page.signals.isPlaceholder;
+    const isShortBridge = !isPlaceholderBridge && page.signals.bodyCharCount <= CONCEPT_BRIDGE_MAX_BODY_CHARS && owners.size >= CONCEPT_BRIDGE_MIN_REFS;
+    if (!isPlaceholderBridge && !isShortBridge) {
+      continue;
+    }
+    registerBridge(
+      {
+        bridgeKey: `p:${pathKey2}`,
+        display: page.pageName,
+        status: isPlaceholderBridge ? "placeholder" : "short",
+        refCount: owners.size,
+        bodyCharCount: page.signals.bodyCharCount,
+        pathKey: pathKey2
+      },
+      owners
+    );
+  }
+  return {
+    graphRoot,
+    pagesByKey,
+    pageNameMap,
+    outLinks,
+    inLinks,
+    ghostConcepts,
+    ghostConceptInLinks,
+    pageGhostConcepts,
+    conceptBridges,
+    conceptBridgeInLinks,
+    pageConceptBridges,
+    pageToConceptBridgeKey,
+    pageRefOut,
+    pageRefIn
+  };
+}
+function resolvePageSelector(snapshot, selector) {
+  const trimmed = selector.trim().replace(/^["']+|["']+$/g, "");
+  if (!trimmed) {
+    return void 0;
+  }
+  const unwrapped = trimmed.startsWith("[[") && trimmed.endsWith("]]") && trimmed.length > 4 ? trimmed.slice(2, -2).trim() : trimmed;
+  const key = normalizePageKey(unwrapped);
+  const direct = snapshot.pageNameMap.get(key);
+  if (direct) {
+    return snapshot.pagesByKey.get(direct);
+  }
+  const absKey = normalizeGraphKey(
+    path14.isAbsolute(unwrapped) ? unwrapped : path14.join(snapshot.graphRoot, unwrapped)
+  );
+  const byAbs = snapshot.pagesByKey.get(absKey);
+  if (byAbs) {
+    return byAbs;
+  }
+  if (!key.endsWith(".md")) {
+    const inPages = snapshot.pageNameMap.get(`pages/${key}.md`);
+    if (inPages) {
+      return snapshot.pagesByKey.get(inPages);
+    }
+  }
+  return void 0;
+}
+
+// src/core/mocScoring.ts
+function buildMocSkeleton(snapshot, mocIndex, mocPathKey) {
+  const page = snapshot.pagesByKey.get(mocPathKey);
+  if (!page) {
+    return [];
+  }
+  const entries = mocIndex.entriesByMoc.get(mocPathKey) ?? extractMocEntries(page, snapshot, mocIndex.registeredMocKeys);
+  const sectionTitles = /* @__PURE__ */ new Set();
+  for (const entry of entries) {
+    const topSection = entry.sectionPath.split(" \u203A ")[0]?.trim();
+    if (topSection) {
+      sectionTitles.add(topSection.toLowerCase());
+    }
+  }
+  const sectionMap = /* @__PURE__ */ new Map();
+  for (const entry of entries) {
+    const rawTop = entry.sectionPath.split(" \u203A ")[0]?.trim();
+    if (!rawTop && sectionTitles.has(entry.label.toLowerCase())) {
+      continue;
+    }
+    const topSection = rawTop || "\uFF08\u9876\u5C42\uFF09";
+    let section = sectionMap.get(topSection);
+    if (!section) {
+      section = { title: topSection, validNoteCount: 0, conceptCount: 0, subMocs: [] };
+      sectionMap.set(topSection, section);
+    }
+    if (entry.conceptKey) {
+      section.conceptCount += 1;
+      continue;
+    }
+    if (!entry.targetPathKey) {
+      continue;
+    }
+    const targetPage = snapshot.pagesByKey.get(entry.targetPathKey);
+    if (targetPage?.isValidNote) {
+      section.validNoteCount += 1;
+    }
+    if (entry.isRegisteredMoc && targetPage) {
+      const subEntries = mocIndex.entriesByMoc.get(entry.targetPathKey) ?? [];
+      const subValidCount = subEntries.filter((sub) => {
+        if (!sub.targetPathKey) {
+          return false;
+        }
+        return snapshot.pagesByKey.get(sub.targetPathKey)?.isValidNote ?? false;
+      }).length;
+      section.subMocs.push({
+        name: targetPage.pageName,
+        validNoteCount: subValidCount,
+        pathKey: entry.targetPathKey
+      });
+    }
+  }
+  return [...sectionMap.values()];
+}
+function computeMocSiblingScores(mocIndex, targetPathKey) {
+  const result = /* @__PURE__ */ new Map();
+  for (const entries of mocIndex.entriesByMoc.values()) {
+    const targetEntries = entries.filter((e) => e.targetPathKey === targetPathKey);
+    if (targetEntries.length === 0) {
+      continue;
+    }
+    for (const te of targetEntries) {
+      const siblings = entries.filter(
+        (e) => e.targetPathKey && e.targetPathKey !== targetPathKey && (te.parentBlockIndex >= 0 && e.parentBlockIndex === te.parentBlockIndex || te.blockIndex >= 0 && e.blockIndex === te.blockIndex)
+      );
+      if (siblings.length === 0) {
+        continue;
+      }
+      const weight = Math.max(10, Math.round(40 / Math.log2(siblings.length + 2)));
+      for (const sib of siblings) {
+        const key = sib.targetPathKey;
+        const prev = result.get(key);
+        if (!prev || weight > prev.score) {
+          result.set(key, {
+            score: weight,
+            reason: te.sectionPath ? `\u540C\u8282\u5144\u5F1F: ${te.sectionPath}` : "\u540C\u76EE\u5F55\u9875\u5E76\u5217"
+          });
+        }
+      }
+    }
+  }
+  return result;
+}
+function scoreMocTraversedItem(item, terms, bodyMatchesTerm) {
+  const labelLower = item.entry.label.toLowerCase();
+  const notesLower = item.entry.notes.join(" ").toLowerCase();
+  const parentLower = item.entry.parentSection.toLowerCase();
+  const ancestorLower = `${item.entry.sectionPath} ${item.ancestorMocs.join(" ")}`.toLowerCase();
+  let total = 0;
+  let matchedTerms = 0;
+  let bestTier = 99;
+  let onlyAncestor = true;
+  for (const term of terms) {
+    if (labelLower === term) {
+      total += 100;
+      matchedTerms += 1;
+      bestTier = Math.min(bestTier, 1);
+      onlyAncestor = false;
+    } else if (labelLower.includes(term)) {
+      total += 80;
+      matchedTerms += 1;
+      bestTier = Math.min(bestTier, 1);
+      onlyAncestor = false;
+    } else if (notesLower.includes(term)) {
+      total += 65;
+      matchedTerms += 1;
+      bestTier = Math.min(bestTier, 2);
+      onlyAncestor = false;
+    } else if (parentLower.includes(term)) {
+      total += 50;
+      matchedTerms += 1;
+      bestTier = Math.min(bestTier, 3);
+      onlyAncestor = false;
+    } else if (ancestorLower.includes(term)) {
+      total += 25;
+      matchedTerms += 1;
+      bestTier = Math.min(bestTier, 4);
+    } else if (bodyMatchesTerm(term)) {
+      total += 15;
+      matchedTerms += 1;
+      bestTier = Math.min(bestTier, 5);
+      onlyAncestor = false;
+    }
+  }
+  return {
+    score: total,
+    matchedTerms,
+    hitTier: bestTier,
+    isOnlyAncestorHit: matchedTerms > 0 && onlyAncestor
+  };
+}
+
+// src/core/mocIndex.ts
+var MOC_NODE_BUDGET = 500;
+function buildMocIndex(snapshot, mocTree) {
+  const registeredMocKeys = /* @__PURE__ */ new Set();
+  const treeChildrenByKey = /* @__PURE__ */ new Map();
+  let indexPageKey;
+  if (mocTree) {
+    if (mocTree.indexPage) {
+      const idxPage = resolvePageSelector(snapshot, mocTree.indexPage);
+      if (idxPage) {
+        indexPageKey = idxPage.pathKey;
+        registeredMocKeys.add(idxPage.pathKey);
+      }
+    }
+    const nodeToPathKey = /* @__PURE__ */ new Map();
+    for (const [nodeKey, display] of mocTree.allNodes.entries()) {
+      const resolved = resolvePageSelector(snapshot, display);
+      if (resolved) {
+        nodeToPathKey.set(nodeKey, resolved.pathKey);
+        registeredMocKeys.add(resolved.pathKey);
+      }
+    }
+    for (const [parentNodeKey, childNodeKeys] of mocTree.childrenOf.entries()) {
+      const parentPathKey = nodeToPathKey.get(parentNodeKey);
+      if (!parentPathKey) {
+        continue;
+      }
+      const mappedChildren = [];
+      for (const childNodeKey of childNodeKeys) {
+        const childPathKey = nodeToPathKey.get(childNodeKey);
+        if (childPathKey && childPathKey !== parentPathKey && !mappedChildren.includes(childPathKey)) {
+          mappedChildren.push(childPathKey);
+        }
+      }
+      if (mappedChildren.length > 0) {
+        treeChildrenByKey.set(parentPathKey, mappedChildren);
+      }
+    }
+  }
+  const entriesByMoc = /* @__PURE__ */ new Map();
+  const mocsOfPage = /* @__PURE__ */ new Map();
+  for (const mocPathKey of registeredMocKeys) {
+    const page = snapshot.pagesByKey.get(mocPathKey);
+    if (!page) {
+      continue;
+    }
+    const entries = extractMocEntries(page, snapshot, registeredMocKeys, treeChildrenByKey.get(mocPathKey));
+    entriesByMoc.set(mocPathKey, entries);
+    for (const entry of entries) {
+      if (!entry.targetPathKey) {
+        continue;
+      }
+      let list = mocsOfPage.get(entry.targetPathKey);
+      if (!list) {
+        list = [];
+        mocsOfPage.set(entry.targetPathKey, list);
+      }
+      if (!list.some((item) => item.mocPathKey === mocPathKey)) {
+        list.push({
+          mocName: page.pageName,
+          mocPathKey,
+          sectionPath: entry.sectionPath,
+          viaTreeMount: entry.viaTreeMount
+        });
+      }
+    }
+  }
+  return { registeredMocKeys, entriesByMoc, mocsOfPage, indexPageKey };
+}
+function extractMocEntries(page, snapshot, registeredMocKeys, treeChildKeys) {
+  const dedup = /* @__PURE__ */ new Map();
+  for (const link of page.signals.wikiLinks) {
+    const targetPathKey = snapshot.pageNameMap.get(link.targetKey);
+    if (targetPathKey === page.pathKey) {
+      continue;
+    }
+    const dedupKey = targetPathKey ? `p:${targetPathKey}` : `c:${link.targetKey}`;
+    const rawAncestors = link.blockIndex >= 0 ? buildBlockAncestorTitles(page.parsed, link.blockIndex, { stripHeading: true }) : [];
+    const cleanedAncestors = rawAncestors.map(cleanBreadcrumbText).filter((s) => s.length > 0);
+    const sectionPath = cleanedAncestors.join(" \u203A ");
+    const parentSection = cleanedAncestors[cleanedAncestors.length - 1] ?? "";
+    const parentBlockIndex = link.blockIndex >= 0 ? page.parsed.blocks[link.blockIndex]?.parent ?? -1 : -1;
+    const existing = dedup.get(dedupKey);
+    if (existing) {
+      if (link.note && !existing.notes.includes(link.note)) {
+        existing.notes.push(link.note);
+      }
+      continue;
+    }
+    const targetPage = targetPathKey ? snapshot.pagesByKey.get(targetPathKey) : void 0;
+    dedup.set(dedupKey, {
+      targetPathKey,
+      conceptKey: targetPathKey ? void 0 : link.targetKey,
+      label: targetPage?.pageName ?? snapshot.ghostConcepts.get(link.targetKey) ?? link.targetName,
+      mocPathKey: page.pathKey,
+      sectionPath,
+      parentSection,
+      notes: link.note ? [link.note] : [],
+      blockIndex: link.blockIndex,
+      parentBlockIndex,
+      viaTreeMount: false,
+      isRegisteredMoc: targetPathKey ? registeredMocKeys.has(targetPathKey) : false
+    });
+  }
+  for (const childPathKey of treeChildKeys ?? []) {
+    const dedupKey = `p:${childPathKey}`;
+    if (dedup.has(dedupKey)) {
+      continue;
+    }
+    const childPage = snapshot.pagesByKey.get(childPathKey);
+    if (!childPage) {
+      continue;
+    }
+    dedup.set(dedupKey, {
+      targetPathKey: childPathKey,
+      label: childPage.pageName,
+      mocPathKey: page.pathKey,
+      sectionPath: "",
+      parentSection: "",
+      notes: [],
+      blockIndex: -1,
+      parentBlockIndex: -1,
+      viaTreeMount: true,
+      isRegisteredMoc: registeredMocKeys.has(childPathKey)
+    });
+  }
+  return [...dedup.values()];
+}
+function traverseMoc(snapshot, mocIndex, startPathKey, maxMocDepth = 3, nodeBudget = MOC_NODE_BUDGET) {
+  const clampedDepth = Math.max(1, Math.min(Math.trunc(maxMocDepth), 5));
+  const startPage = snapshot.pagesByKey.get(startPathKey);
+  if (!startPage) {
+    return { items: [], budgetHit: false };
+  }
+  const merged = /* @__PURE__ */ new Map();
+  let visitedNodes = 0;
+  let budgetHit = false;
+  const getEntries = (pathKey2) => {
+    const cached2 = mocIndex.entriesByMoc.get(pathKey2);
+    if (cached2) {
+      return cached2;
+    }
+    const page = snapshot.pagesByKey.get(pathKey2);
+    return page ? extractMocEntries(page, snapshot, mocIndex.registeredMocKeys) : [];
+  };
+  const dfs = (mocPathKey, depth, ancestorMocs, onStack) => {
+    if (budgetHit) {
+      return;
+    }
+    for (const entry of getEntries(mocPathKey)) {
+      if (visitedNodes >= nodeBudget) {
+        budgetHit = true;
+        return;
+      }
+      visitedNodes += 1;
+      const mergeKey = entry.targetPathKey ? `p:${entry.targetPathKey}` : `c:${entry.conceptKey}`;
+      const existing = merged.get(mergeKey);
+      if (existing) {
+        existing.alsoAtCount += 1;
+        if (depth < existing.depth) {
+          existing.depth = depth;
+          existing.entry = entry;
+          existing.ancestorMocs = ancestorMocs;
+          existing.viaTreeMount = entry.viaTreeMount;
+        }
+      } else {
+        merged.set(mergeKey, {
+          entry,
+          ancestorMocs,
+          depth,
+          alsoAtCount: 0,
+          viaTreeMount: entry.viaTreeMount
+        });
+      }
+      if (entry.targetPathKey && mocIndex.registeredMocKeys.has(entry.targetPathKey) && depth < clampedDepth && !onStack.has(entry.targetPathKey)) {
+        const childPage = snapshot.pagesByKey.get(entry.targetPathKey);
+        if (childPage) {
+          onStack.add(entry.targetPathKey);
+          dfs(entry.targetPathKey, depth + 1, [...ancestorMocs, childPage.pageName], onStack);
+          onStack.delete(entry.targetPathKey);
+        }
+      }
+    }
+  };
+  dfs(startPathKey, 1, [startPage.pageName], /* @__PURE__ */ new Set([startPathKey]));
+  return { items: [...merged.values()], budgetHit };
+}
+
+// src/core/outlineListTree.ts
+var INDEX_PROPERTY_REGEX = /^\s*index::[ \t]*(.*)$/i;
+var WIKI_LINK_IN_NODE_REGEX = /\[\[([^[\]]+)\]\]/;
+function normalizeOutlineNodeName(raw, stripHashPrefix = false) {
+  let value = raw.trim();
+  while (value.length >= 2 && (value.startsWith('"') && value.endsWith('"') || value.startsWith("'") && value.endsWith("'"))) {
+    value = value.slice(1, -1).trim();
+  }
+  if (stripHashPrefix && value.startsWith("#")) {
+    value = value.replace(/^#+/, "").trim();
+  }
+  const wikiMatch = WIKI_LINK_IN_NODE_REGEX.exec(value);
+  if (wikiMatch && wikiMatch[1]) {
+    let target = wikiMatch[1].trim();
+    const pipeIdx = target.indexOf("|");
+    if (pipeIdx >= 0) {
+      target = target.slice(0, pipeIdx).trim();
+    }
+    const hashIdx = target.indexOf("#");
+    if (hashIdx >= 0) {
+      target = target.slice(0, hashIdx).trim();
+    }
+    return target.trim();
+  }
+  while (value.startsWith("[[") && value.endsWith("]]") && value.length > 4) {
+    value = value.slice(2, -2).trim();
+  }
+  if (stripHashPrefix && value.startsWith("#")) {
+    value = value.replace(/^#+/, "").trim();
+  }
+  return value.trim();
+}
+function extractExplicitIndexPage(parsed) {
+  for (const line of parsed.pageProperties) {
+    const match = INDEX_PROPERTY_REGEX.exec(line);
+    if (!match) {
+      continue;
+    }
+    const rawValue = (match[1] ?? "").trim();
+    if (!rawValue) {
+      continue;
+    }
+    const normalized = normalizeOutlineNodeName(rawValue, false);
+    if (normalized) {
+      return normalized;
+    }
+  }
+  return void 0;
+}
+function pushUnique(map, key, value) {
+  let list = map.get(key);
+  if (!list) {
+    list = [];
+    map.set(key, list);
+  }
+  if (!list.includes(value)) {
+    list.push(value);
+  }
+}
+function parseOutlineListTree(content, options = {}) {
+  const stripHashPrefix = options.stripHashPrefix ?? false;
+  const inferSingleRootAsIndex = options.inferSingleRootAsIndex ?? false;
+  const parsed = parseMarkdown(options.filePath ?? "outline-list.md", content);
+  const allNodes = /* @__PURE__ */ new Map();
+  const childrenOf = /* @__PURE__ */ new Map();
+  const parentsOf = /* @__PURE__ */ new Map();
+  const roots = [];
+  const rootKeys = /* @__PURE__ */ new Set();
+  const caseVariants = [];
+  const recordedVariants = /* @__PURE__ */ new Set();
+  const ensureNode = (rawName) => {
+    const key = rawName.toLowerCase();
+    const existing = allNodes.get(key);
+    if (existing === void 0) {
+      allNodes.set(key, rawName);
+      return key;
+    }
+    if (existing !== rawName) {
+      const variantTag = `${key}::${rawName}`;
+      if (!recordedVariants.has(variantTag)) {
+        recordedVariants.add(variantTag);
+        caseVariants.push({ canonical: existing, variant: rawName });
+      }
+    }
+    return key;
+  };
+  const addRoot = (nodeKey) => {
+    if (!rootKeys.has(nodeKey)) {
+      rootKeys.add(nodeKey);
+      roots.push(allNodes.get(nodeKey) ?? nodeKey);
+    }
+  };
+  const visitBlock = (blockIndex, parentKey) => {
+    const block = parsed.blocks[blockIndex];
+    if (!block) {
+      return;
+    }
+    const firstLine = block.ownLines[0] ?? "";
+    let nextParentKey = parentKey;
+    if (isSourceBlockLine(firstLine)) {
+      const info = parseSourceBlockLine(firstLine);
+      const nodeName = info ? normalizeOutlineNodeName(info.content, stripHashPrefix) : "";
+      if (nodeName) {
+        const nodeKey = ensureNode(nodeName);
+        if (parentKey === void 0) {
+          addRoot(nodeKey);
+        } else {
+          pushUnique(childrenOf, parentKey, nodeKey);
+          pushUnique(parentsOf, nodeKey, parentKey);
+        }
+        nextParentKey = nodeKey;
+      }
+    }
+    for (const childIndex of block.children) {
+      visitBlock(childIndex, nextParentKey);
+    }
+  };
+  for (let i = 0; i < parsed.blocks.length; i++) {
+    const block = parsed.blocks[i];
+    if (block && block.parent === -1) {
+      visitBlock(i, void 0);
+    }
+  }
+  const cycles = detectCycles(allNodes, childrenOf);
+  const explicitIndexPage = extractExplicitIndexPage(parsed);
+  let indexPage = explicitIndexPage;
+  if (!indexPage && inferSingleRootAsIndex && roots.length === 1) {
+    indexPage = roots[0];
+  }
+  return {
+    roots,
+    allNodes,
+    childrenOf,
+    parentsOf,
+    caseVariants,
+    cycles,
+    explicitIndexPage,
+    indexPage
+  };
+}
+function detectCycles(allNodes, childrenOf) {
+  const state = /* @__PURE__ */ new Map();
+  const stack = [];
+  const cycles = [];
+  const seenCycleKeys = /* @__PURE__ */ new Set();
+  const dfs = (nodeKey) => {
+    state.set(nodeKey, 1);
+    stack.push(nodeKey);
+    for (const childKey of childrenOf.get(nodeKey) ?? []) {
+      const childState = state.get(childKey) ?? 0;
+      if (childState === 1) {
+        const startIdx = stack.indexOf(childKey);
+        const cycleKeys = [...stack.slice(startIdx), childKey];
+        const signature = canonicalizeCycle(cycleKeys.slice(0, -1));
+        if (!seenCycleKeys.has(signature)) {
+          seenCycleKeys.add(signature);
+          cycles.push({
+            path: cycleKeys.map((key) => allNodes.get(key) ?? key)
+          });
+        }
+      } else if (childState === 0) {
+        dfs(childKey);
+      }
+    }
+    stack.pop();
+    state.set(nodeKey, 2);
+  };
+  for (const nodeKey of allNodes.keys()) {
+    if ((state.get(nodeKey) ?? 0) === 0) {
+      dfs(nodeKey);
+    }
+  }
+  return cycles;
+}
+function canonicalizeCycle(keys) {
+  if (keys.length === 0) {
+    return "";
+  }
+  let best = keys.join("->");
+  for (let i = 1; i < keys.length; i++) {
+    const rotated = [...keys.slice(i), ...keys.slice(0, i)].join("->");
+    if (rotated < best) {
+      best = rotated;
+    }
+  }
+  return best;
+}
+function collectDescendants(tree, nodeKey, maxDepth = Number.POSITIVE_INFINITY) {
+  const normalized = nodeKey.toLowerCase();
+  const result = /* @__PURE__ */ new Set();
+  const visited = /* @__PURE__ */ new Set([normalized]);
+  const queue = [{ key: normalized, depth: 0 }];
+  while (queue.length > 0) {
+    const current2 = queue.shift();
+    if (current2.depth >= maxDepth) {
+      continue;
+    }
+    for (const childKey of tree.childrenOf.get(current2.key) ?? []) {
+      if (visited.has(childKey)) {
+        continue;
+      }
+      visited.add(childKey);
+      result.add(childKey);
+      queue.push({ key: childKey, depth: current2.depth + 1 });
+    }
+  }
+  return result;
+}
+function collectAncestors(tree, nodeKey) {
+  const normalized = nodeKey.toLowerCase();
+  const result = /* @__PURE__ */ new Set();
+  const stack = [normalized];
+  const visited = /* @__PURE__ */ new Set([normalized]);
+  while (stack.length > 0) {
+    const current2 = stack.pop();
+    for (const parentKey of tree.parentsOf.get(current2) ?? []) {
+      if (visited.has(parentKey)) {
+        continue;
+      }
+      visited.add(parentKey);
+      result.add(parentKey);
+      stack.push(parentKey);
+    }
+  }
+  return result;
+}
+function renderOutlineListTree(tree, formatNode = (name) => name, indentUnit = 2) {
+  const lines = [];
+  const renderNode = (key, depth, onStack) => {
+    const displayName = tree.allNodes.get(key) ?? key;
+    const indent = " ".repeat(depth * indentUnit);
+    if (onStack.has(key)) {
+      lines.push(`${indent}- ${formatNode(displayName, key)} [\u73AF]`);
+      return;
+    }
+    lines.push(`${indent}- ${formatNode(displayName, key)}`);
+    onStack.add(key);
+    for (const childKey of tree.childrenOf.get(key) ?? []) {
+      renderNode(childKey, depth + 1, onStack);
+    }
+    onStack.delete(key);
+  };
+  for (const rootName of tree.roots) {
+    renderNode(rootName.toLowerCase(), 0, /* @__PURE__ */ new Set());
+  }
+  return lines;
+}
+
+// src/core/noteSearchScoring.ts
+function extractTagPagePreview(page, maxChars = 120) {
+  for (const block of page.parsed.blocks) {
+    const raw = block.ownLines[0] ?? "";
+    const cleaned = cleanBreadcrumbText(raw.replace(/^[ \t]*-[ \t]*/, "").replace(/^#{1,6}[ \t]+/, ""));
+    if (cleaned) {
+      return cleaned.length > maxChars ? `${cleaned.slice(0, maxChars)}\u2026` : cleaned;
+    }
+  }
+  return void 0;
+}
+function suggestTags(queryTag, availableTags, limit = 5) {
+  const key = toTagKey(queryTag);
+  if (!key) {
+    return [];
+  }
+  return availableTags.map((tag) => {
+    const tKey = toTagKey(tag);
+    let score = 0;
+    if (tKey.includes(key) || key.includes(tKey)) {
+      score = 50;
+    } else {
+      for (const ch of key) {
+        if (tKey.includes(ch)) {
+          score += 1;
+        }
+      }
+    }
+    return { tag, score };
+  }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.tag.localeCompare(b.tag, "zh-CN")).slice(0, limit).map((item) => item.tag);
+}
+function splitQueryTerms(query) {
+  if (!query) {
+    return [];
+  }
+  const seen = /* @__PURE__ */ new Set();
+  const terms = [];
+  for (const raw of query.trim().split(/\s+/)) {
+    const term = raw.toLowerCase();
+    if (term && !seen.has(term)) {
+      seen.add(term);
+      terms.push(term);
+    }
+  }
+  return terms;
+}
+function getCleanBodyBlocks(page, hiddenSet) {
+  const blocks = [];
+  for (const block of page.parsed.blocks) {
+    const lines = [];
+    for (const line of block.ownLines) {
+      const propMatch = /^\s*([A-Za-z0-9_./-]+)::(?:\s|$)/.exec(line);
+      if (propMatch && propMatch[1] && hiddenSet.has(normalizePropertyKey(propMatch[1]))) {
+        continue;
+      }
+      const cleaned = cleanBreadcrumbText(line);
+      if (cleaned) {
+        lines.push(cleaned.toLowerCase());
+      }
+    }
+    if (lines.length > 0) {
+      blocks.push(lines.join(" "));
+    }
+  }
+  return blocks;
+}
+function scorePageQuery(page, terms, includeContent, hiddenSet) {
+  const nameLower = page.pageName.toLowerCase();
+  const tagsLower = page.signals.tags.join(" ").toLowerCase();
+  const matched = /* @__PURE__ */ new Set();
+  if (terms.every((t2) => nameLower.includes(t2))) {
+    const joined = terms.join(" ");
+    const score = nameLower === joined ? 100 : nameLower.startsWith(joined) ? 80 : 60;
+    return { score, matchedTerms: [...terms], missingTerms: [], reason: "\u6807\u9898\u547D\u4E2D" };
+  }
+  if (terms.every((t2) => tagsLower.includes(t2))) {
+    return { score: 55, matchedTerms: [...terms], missingTerms: [], reason: "\u6807\u7B7E\u547D\u4E2D" };
+  }
+  let bestBlockScore = 0;
+  let bestReason = "";
+  const blocks = includeContent ? getCleanBodyBlocks(page, hiddenSet) : [];
+  if (includeContent) {
+    for (let i = 0; i < page.parsed.blocks.length; i++) {
+      const block = page.parsed.blocks[i];
+      const text = blocks[i];
+      if (!block || !text) {
+        continue;
+      }
+      if (terms.every((t2) => text.includes(t2))) {
+        const isHeading = /^\s*(?:-\s+)?#{1,6}[ \t]+/.test(block.ownLines[0] ?? "");
+        const cand = isHeading ? 50 : 35;
+        if (cand > bestBlockScore) {
+          bestBlockScore = cand;
+          bestReason = isHeading ? "\u540C\u6807\u9898\u5757\u547D\u4E2D" : "\u540C\u5757\u5171\u73B0";
+        }
+      }
+    }
+  }
+  let bestPartialScore = 0;
+  for (const term of terms) {
+    let termScore = 0;
+    if (nameLower === term) {
+      termScore = 100;
+    } else if (nameLower.includes(term)) {
+      termScore = 80;
+    } else if (tagsLower.includes(term)) {
+      termScore = 55;
+    } else if (includeContent) {
+      for (let i = 0; i < page.parsed.blocks.length; i++) {
+        const block = page.parsed.blocks[i];
+        const text = blocks[i];
+        if (!block || !text || !text.includes(term)) {
+          continue;
+        }
+        const isHeading = /^\s*(?:-\s+)?#{1,6}[ \t]+/.test(block.ownLines[0] ?? "");
+        const cand = isHeading ? 50 : 15;
+        if (cand > termScore) {
+          termScore = cand;
+        }
+      }
+    }
+    if (termScore > 0) {
+      matched.add(term);
+      if (termScore > bestPartialScore) {
+        bestPartialScore = termScore;
+      }
+    }
+  }
+  const matchedTerms = [...matched];
+  const missingTerms = terms.filter((t2) => !matched.has(t2));
+  if (missingTerms.length > 0) {
+    return {
+      score: matchedTerms.length * 200 + bestPartialScore,
+      matchedTerms,
+      missingTerms
+    };
+  }
+  if (bestBlockScore > 0) {
+    return { score: bestBlockScore, matchedTerms, missingTerms: [], reason: bestReason };
+  }
+  const hitNameOrTag = terms.some((t2) => nameLower.includes(t2) || tagsLower.includes(t2));
+  return {
+    score: hitNameOrTag ? 22 : 12,
+    matchedTerms,
+    missingTerms: [],
+    reason: hitNameOrTag ? "\u8DE8\u533A\u7EC4\u5408\u547D\u4E2D" : "\u5206\u6563\u6B63\u6587\u547D\u4E2D"
+  };
+}
+function buildTagMatcher(rawTags, includeChildren, tagTree) {
+  const requestedKeys = /* @__PURE__ */ new Set();
+  const expandedGroups = [];
+  for (const raw of rawTags) {
+    const key = toTagKey(raw);
+    if (!key) {
+      continue;
+    }
+    requestedKeys.add(key);
+    const group = /* @__PURE__ */ new Set([key]);
+    if (includeChildren && tagTree) {
+      for (const desc of collectDescendants(tagTree, key)) {
+        group.add(desc);
+      }
+    }
+    expandedGroups.push(group);
+  }
+  return { expandedGroups, requestedKeys };
+}
+function pageMatchesTags(page, expandedGroups, tagMode) {
+  if (expandedGroups.length === 0) {
+    return true;
+  }
+  const pageKeys = new Set(page.signals.tags.map(toTagKey));
+  if (tagMode === "any") {
+    return expandedGroups.some((group) => [...group].some((k) => pageKeys.has(k)));
+  }
+  return expandedGroups.every((group) => [...group].some((k) => pageKeys.has(k)));
+}
+function isActiveConceptBridge(bridge, mocIndex) {
+  return !bridge.pathKey || !mocIndex.registeredMocKeys.has(bridge.pathKey);
+}
+function getPageActiveConceptBridge(snapshot, mocIndex, pathKey2) {
+  const bridgeKey = snapshot.pageToConceptBridgeKey.get(pathKey2);
+  if (!bridgeKey) {
+    return void 0;
+  }
+  const info = snapshot.conceptBridges.get(bridgeKey);
+  if (!info || !isActiveConceptBridge(info, mocIndex)) {
+    return void 0;
+  }
+  return info;
+}
+function computeRelatedScores(snapshot, mocIndex, source, sourceIsConceptBridge = false) {
+  const scores = /* @__PURE__ */ new Map();
+  const add = (pathKey2, delta, reason) => {
+    if (pathKey2 === source.pathKey) {
+      return;
+    }
+    let entry = scores.get(pathKey2);
+    if (!entry) {
+      entry = { score: 0, reasons: [] };
+      scores.set(pathKey2, entry);
+    }
+    entry.score += delta;
+    if (!entry.reasons.includes(reason)) {
+      entry.reasons.push(reason);
+    }
+  };
+  const outSet = snapshot.outLinks.get(source.pathKey) ?? /* @__PURE__ */ new Set();
+  const inSet = snapshot.inLinks.get(source.pathKey) ?? /* @__PURE__ */ new Set();
+  for (const target of outSet) {
+    const isMutual = inSet.has(target);
+    add(
+      target,
+      isMutual ? sourceIsConceptBridge ? 180 : 120 : 45,
+      isMutual ? "\u53CC\u5411\u4E92\u94FE" : "\u51FA\u94FE"
+    );
+  }
+  for (const src of inSet) {
+    if (!outSet.has(src)) {
+      add(src, sourceIsConceptBridge ? 160 : 45, "\u5165\u94FE");
+    }
+  }
+  for (const target of snapshot.pageRefOut.get(source.pathKey) ?? []) {
+    add(target, 90, "\u8DE8\u9875\u5757\u5F15\u7528");
+  }
+  for (const src of snapshot.pageRefIn.get(source.pathKey) ?? []) {
+    add(src, sourceIsConceptBridge ? 140 : 90, "\u88AB\u8DE8\u9875\u5757\u5F15\u7528");
+  }
+  for (const [sibKey, info] of computeMocSiblingScores(mocIndex, source.pathKey).entries()) {
+    add(sibKey, 50 + info.score, info.reason);
+  }
+  const sourceTagKeys = new Set(source.signals.tags.map(toTagKey));
+  if (sourceTagKeys.size > 0) {
+    const tagFreq = /* @__PURE__ */ new Map();
+    for (const page of snapshot.pagesByKey.values()) {
+      if (!page.isValidNote) {
+        continue;
+      }
+      for (const tag of page.signals.tags) {
+        const key = toTagKey(tag);
+        tagFreq.set(key, (tagFreq.get(key) ?? 0) + 1);
+      }
+    }
+    for (const page of snapshot.pagesByKey.values()) {
+      if (!page.isValidNote || page.pathKey === source.pathKey) {
+        continue;
+      }
+      for (const tag of page.signals.tags) {
+        const key = toTagKey(tag);
+        if (sourceTagKeys.has(key)) {
+          const rarity = Math.max(4, Math.round(35 / Math.log2((tagFreq.get(key) ?? 1) + 2)));
+          add(page.pathKey, rarity, `\u5171\u4EAB\u6807\u7B7E: ${tag}`);
+        }
+      }
+    }
+  }
+  const sourceBridges = snapshot.pageConceptBridges.get(source.pathKey);
+  if (sourceBridges && sourceBridges.size > 0) {
+    for (const bridgeKey of sourceBridges) {
+      const bridge = snapshot.conceptBridges.get(bridgeKey);
+      const owners = snapshot.conceptBridgeInLinks.get(bridgeKey);
+      if (!bridge || !isActiveConceptBridge(bridge, mocIndex) || !owners || owners.size <= 1) {
+        continue;
+      }
+      const rarity = Math.max(4, Math.round(32 / Math.log2(owners.size + 1)));
+      for (const ownerKey of owners) {
+        if (ownerKey !== source.pathKey) {
+          add(ownerKey, rarity, `\u5171\u4EAB\u6982\u5FF5\u6865: [[${bridge.display}]]`);
+        }
+      }
+    }
+  }
+  return scores;
+}
+
+// src/core/noteSearchMoc.ts
+function runMocSearch(snapshot, mocIndex, params) {
+  const { inMoc, relatedTo, terms, rawTags, maxMocDepth, includeContent, limit, hiddenSet, tagFilter } = params;
+  const mocPage = resolvePageSelector(snapshot, inMoc);
+  if (!mocPage) {
+    return {
+      mode: "error",
+      errorMessage: `\u76EE\u5F55\u9875 "${inMoc}" \u5728\u5F53\u524D\u56FE\u8C31\u4E2D\u4E0D\u5B58\u5728\u3002`,
+      hits: []
+    };
+  }
+  if (terms.length === 0 && rawTags.length === 0 && !relatedTo) {
+    return {
+      mode: "skeleton",
+      mocName: mocPage.pageName,
+      skeleton: buildMocSkeleton(snapshot, mocIndex, mocPage.pathKey),
+      hits: []
+    };
+  }
+  const traversed = traverseMoc(snapshot, mocIndex, mocPage.pathKey, maxMocDepth);
+  if (relatedTo) {
+    const relPage = resolvePageSelector(snapshot, relatedTo);
+    if (!relPage) {
+      return {
+        mode: "error",
+        errorMessage: `\u53C2\u8003\u7B14\u8BB0 "${relatedTo}" \u5728\u5F53\u524D\u56FE\u8C31\u4E2D\u4E0D\u5B58\u5728\u3002`,
+        hits: []
+      };
+    }
+    const relBridge = getPageActiveConceptBridge(snapshot, mocIndex, relPage.pathKey);
+    const relScores = computeRelatedScores(snapshot, mocIndex, relPage, Boolean(relBridge));
+    const hits2 = [];
+    for (const item of traversed.items) {
+      const pk = item.entry.targetPathKey;
+      if (!pk || pk === relPage.pathKey) {
+        continue;
+      }
+      const targetPage = snapshot.pagesByKey.get(pk);
+      const rel = relScores.get(pk);
+      if (!targetPage || !targetPage.isValidNote || !rel || !tagFilter(targetPage)) {
+        continue;
+      }
+      const qScore = terms.length > 0 ? scorePageQuery(targetPage, terms, includeContent, hiddenSet) : void 0;
+      if (qScore && qScore.missingTerms.length > 0) {
+        continue;
+      }
+      hits2.push({
+        path: targetPage.path,
+        pathKey: pk,
+        pageName: targetPage.pageName,
+        score: rel.score + (qScore?.score ?? 0),
+        tags: targetPage.signals.tags,
+        reasons: rel.reasons,
+        viaTreeMount: item.viaTreeMount,
+        alsoAtCount: item.alsoAtCount
+      });
+    }
+    hits2.sort((a, b) => b.score - a.score || a.pageName.localeCompare(b.pageName, "zh-CN"));
+    return {
+      mode: "related",
+      mocName: mocPage.pageName,
+      targetLabel: relPage.pageName,
+      directRelatedCount: hits2.length,
+      totalHitCount: hits2.length,
+      hits: hits2.slice(0, limit),
+      fallbackSkeleton: hits2.length < 3 ? buildMocSkeleton(snapshot, mocIndex, mocPage.pathKey) : void 0,
+      budgetHit: traversed.budgetHit,
+      conceptBridge: relBridge ? {
+        status: relBridge.status,
+        refCount: relBridge.refCount,
+        bodyCharCount: relBridge.bodyCharCount
+      } : void 0
+    };
+  }
+  const hits = [];
+  let ancestorOnlyCount = 0;
+  const originBodyMatched = terms.length > 0 && scorePageQuery(mocPage, terms, includeContent, hiddenSet).missingTerms.length === 0;
+  for (const item of traversed.items) {
+    if (item.entry.conceptKey) {
+      if (terms.length > 0 && rawTags.length === 0 && terms.every((t2) => item.entry.label.toLowerCase().includes(t2))) {
+        const refCount = snapshot.ghostConceptInLinks.get(item.entry.conceptKey)?.size ?? 0;
+        hits.push({
+          path: "",
+          pathKey: `concept:${item.entry.conceptKey}`,
+          pageName: `[[${item.entry.label}]]`,
+          score: 70,
+          tags: [],
+          reasons: [`\u6982\u5FF5\u6865\u6881\uFF08\u672A\u5EFA\u9875\uFF0C${refCount} \u7BC7\u5F15\u7528\uFF09`],
+          isConceptEntry: true,
+          conceptRefCount: refCount
+        });
+      }
+      continue;
+    }
+    const pk = item.entry.targetPathKey;
+    const page = snapshot.pagesByKey.get(pk);
+    if (!page || !page.isValidNote || !tagFilter(page)) {
+      continue;
+    }
+    if (terms.length === 0) {
+      hits.push({
+        path: page.path,
+        pathKey: pk,
+        pageName: page.pageName,
+        score: 100 - item.depth * 5,
+        tags: page.signals.tags,
+        reasons: item.entry.sectionPath ? [item.entry.sectionPath] : [mocPage.pageName],
+        isRegisteredMoc: item.entry.isRegisteredMoc,
+        mocEntryCount: mocIndex.entriesByMoc.get(pk)?.length,
+        viaTreeMount: item.viaTreeMount,
+        alsoAtCount: item.alsoAtCount
+      });
+      continue;
+    }
+    const bodyBlocks = includeContent ? getCleanBodyBlocks(page, hiddenSet) : [];
+    const scored = scoreMocTraversedItem(item, terms, (term) => bodyBlocks.some((b) => b.includes(term)));
+    if (scored.matchedTerms < terms.length) {
+      continue;
+    }
+    if (scored.isOnlyAncestorHit) {
+      ancestorOnlyCount += 1;
+    }
+    const outCount = snapshot.outLinks.get(pk)?.size ?? 0;
+    const hitBridge = getPageActiveConceptBridge(snapshot, mocIndex, pk);
+    hits.push({
+      path: page.path,
+      pathKey: pk,
+      pageName: page.pageName,
+      score: scored.score + (item.entry.isRegisteredMoc ? 20 : 0),
+      tags: page.signals.tags,
+      reasons: item.entry.sectionPath ? [item.entry.sectionPath] : [mocPage.pageName],
+      isRegisteredMoc: item.entry.isRegisteredMoc,
+      mocEntryCount: mocIndex.entriesByMoc.get(pk)?.length,
+      unregisteredHighOutlinkCount: !item.entry.isRegisteredMoc && outCount >= 15 ? outCount : void 0,
+      viaTreeMount: item.viaTreeMount,
+      alsoAtCount: item.alsoAtCount,
+      conceptBridgeStatus: hitBridge?.status,
+      conceptBridgeBodyChars: hitBridge?.bodyCharCount,
+      conceptRefCount: hitBridge?.refCount
+    });
+  }
+  hits.sort((a, b) => b.score - a.score || a.pageName.localeCompare(b.pageName, "zh-CN"));
+  return {
+    mode: "search",
+    mocName: mocPage.pageName,
+    totalHitCount: hits.length,
+    hits: hits.slice(0, limit),
+    budgetHit: traversed.budgetHit,
+    originBodyMatched,
+    ancestorOnlyExtraCount: ancestorOnlyCount > limit ? ancestorOnlyCount - limit : void 0,
+    queryTerms: [...terms],
+    usedTags: [...rawTags]
+  };
+}
+
+// src/core/tagLint.ts
+function auditTags(notes, tagTree) {
+  const hasTree = tagTree !== void 0 && tagTree.allNodes.size > 0;
+  const knownKeys = hasTree ? new Set(tagTree.allNodes.keys()) : void 0;
+  const usageByKey = /* @__PURE__ */ new Map();
+  const missingParentIssues = [];
+  for (const note of notes) {
+    const noteTagKeys = new Set(note.tags.map(toTagKey));
+    for (const rawTag of note.tags) {
+      const key = toTagKey(rawTag);
+      let bucket = usageByKey.get(key);
+      if (!bucket) {
+        const canonical = tagTree?.allNodes.get(key) ?? rawTag;
+        bucket = { display: canonical, count: 0, variants: /* @__PURE__ */ new Map() };
+        usageByKey.set(key, bucket);
+      }
+      bucket.count += 1;
+      bucket.variants.set(rawTag, (bucket.variants.get(rawTag) ?? 0) + 1);
+    }
+    if (hasTree) {
+      for (const rawTag of note.tags) {
+        const key = toTagKey(rawTag);
+        const parents = tagTree.parentsOf.get(key);
+        if (!parents || parents.length === 0) {
+          continue;
+        }
+        const ancestors = collectAncestors(tagTree, key);
+        let hasAnyAncestor = false;
+        for (const anc of ancestors) {
+          if (noteTagKeys.has(anc)) {
+            hasAnyAncestor = true;
+            break;
+          }
+        }
+        if (!hasAnyAncestor) {
+          missingParentIssues.push({
+            filePath: note.displayPath,
+            childTag: tagTree.allNodes.get(key) ?? rawTag,
+            missingParents: parents.map((parentKey) => tagTree.allNodes.get(parentKey) ?? parentKey)
+          });
+        }
+      }
+    }
+  }
+  const unregisteredTags = [];
+  const suspectedBadSeparators = [];
+  const caseMismatches = [];
+  for (const [key, bucket] of usageByKey.entries()) {
+    if (hasTree && !tagTree.allNodes.has(key)) {
+      unregisteredTags.push({ tag: bucket.display, count: bucket.count });
+    }
+    if (hasSuspectedBadSeparator(bucket.display, knownKeys)) {
+      suspectedBadSeparators.push({ tag: bucket.display, count: bucket.count });
+    }
+    for (const [variant, count] of bucket.variants.entries()) {
+      if (variant !== bucket.display) {
+        caseMismatches.push({ canonical: bucket.display, variant, count });
+      }
+    }
+  }
+  if (tagTree) {
+    for (const item of tagTree.caseVariants) {
+      caseMismatches.push({ canonical: item.canonical, variant: item.variant, count: 0 });
+    }
+  }
+  const danglingTreeTags = [];
+  if (hasTree) {
+    for (const [key, display] of tagTree.allNodes.entries()) {
+      if (!usageByKey.has(key)) {
+        danglingTreeTags.push(display);
+      }
+    }
+  }
+  unregisteredTags.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "zh-CN"));
+  suspectedBadSeparators.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "zh-CN"));
+  return {
+    unregisteredTags,
+    missingParentIssues,
+    danglingTreeTags,
+    treeCycles: tagTree?.cycles ?? [],
+    suspectedBadSeparators,
+    caseMismatches
+  };
+}
+function auditMocTree(mocTree, resolveExists) {
+  if (!mocTree) {
+    return { missingMocPages: [], treeCycles: [] };
+  }
+  let missingIndexPage;
+  if (mocTree.explicitIndexPage && !resolveExists(mocTree.explicitIndexPage)) {
+    missingIndexPage = mocTree.explicitIndexPage;
+  }
+  const missingMocPages = [];
+  for (const display of mocTree.allNodes.values()) {
+    if (!resolveExists(display)) {
+      missingMocPages.push(display);
+    }
+  }
+  return {
+    missingIndexPage,
+    missingMocPages,
+    treeCycles: mocTree.cycles
+  };
+}
+
+// src/core/noteSearch.ts
+function listTags(graphName, snapshot, tagTree, mocTree, includeIssues = false) {
+  const validPages = [...snapshot.pagesByKey.values()].filter((p) => p.isValidNote);
+  const taggedNoteCount = validPages.filter((p) => p.signals.tags.length > 0).length;
+  const tagCounts = /* @__PURE__ */ new Map();
+  const ensureTag = (raw) => {
+    const key = toTagKey(raw);
+    let bucket = tagCounts.get(key);
+    if (!bucket) {
+      const display = tagTree?.allNodes.get(key) ?? raw;
+      const target = resolvePageSelector(snapshot, display);
+      const pageStatus = !target ? "missing" : target.signals.isPlaceholder ? "placeholder" : "ok";
+      bucket = { display, count: 0, pageStatus };
+      tagCounts.set(key, bucket);
+    }
+    return bucket;
+  };
+  for (const display of tagTree?.allNodes.values() ?? []) {
+    ensureTag(display);
+  }
+  for (const page of validPages) {
+    for (const tag of page.signals.tags) {
+      ensureTag(tag).count += 1;
+    }
+  }
+  const mocIndex = buildMocIndex(snapshot, mocTree);
+  const mocCounts = /* @__PURE__ */ new Map();
+  for (const pathKey2 of mocIndex.registeredMocKeys) {
+    const page = snapshot.pagesByKey.get(pathKey2);
+    if (!page) {
+      continue;
+    }
+    const entries = mocIndex.entriesByMoc.get(pathKey2) ?? [];
+    const validCount = entries.filter(
+      (e) => e.targetPathKey && snapshot.pagesByKey.get(e.targetPathKey)?.isValidNote
+    ).length;
+    mocCounts.set(pathKey2, {
+      display: page.pageName,
+      validCount,
+      isIndex: pathKey2 === mocIndex.indexPageKey
+    });
+  }
+  return {
+    graphName,
+    validNoteCount: validPages.length,
+    taggedNoteCount,
+    hasTagTree: (tagTree?.allNodes.size ?? 0) > 0,
+    hasMocTree: (mocTree?.allNodes.size ?? 0) > 0 || Boolean(mocTree?.indexPage),
+    tagTree,
+    mocTree,
+    tagCounts,
+    mocCounts,
+    tagAudit: includeIssues ? auditTags(
+      validPages.map((p) => ({ displayPath: p.pageName, tags: p.signals.tags })),
+      tagTree
+    ) : void 0,
+    mocAudit: includeIssues ? auditMocTree(mocTree, (name) => resolvePageSelector(snapshot, name) !== void 0) : void 0
+  };
+}
+function findNotes(snapshot, input, tagTree, mocTree) {
+  const terms = splitQueryTerms(input.query);
+  const rawTags = (input.tags ?? []).map((t2) => t2.trim()).filter(Boolean);
+  const tagMode = input.tagMode === "any" ? "any" : "all";
+  const includeChildren = input.includeChildren === true;
+  const includeContent = input.includeContent !== false;
+  const limit = Math.max(1, Math.min(Math.trunc(input.limit ?? 20), 50));
+  const hiddenSet = buildHiddenPropertySet(input.hideProperties ?? DEFAULT_HIDDEN_PROPERTIES);
+  const mocIndex = buildMocIndex(snapshot, mocTree);
+  if (terms.length === 0 && rawTags.length === 0 && !input.relatedTo?.trim() && !input.inMoc?.trim()) {
+    return { mode: "usage", hits: [] };
+  }
+  const { expandedGroups, requestedKeys } = buildTagMatcher(rawTags, includeChildren, tagTree);
+  const tagFilter = (p) => pageMatchesTags(p, expandedGroups, tagMode);
+  if (input.inMoc?.trim()) {
+    return runMocSearch(snapshot, mocIndex, {
+      inMoc: input.inMoc.trim(),
+      relatedTo: input.relatedTo?.trim(),
+      terms,
+      rawTags,
+      maxMocDepth: input.maxMocDepth ?? 3,
+      includeContent,
+      limit,
+      hiddenSet,
+      tagFilter
+    });
+  }
+  if (input.relatedTo?.trim()) {
+    const target = input.relatedTo.trim();
+    const relPage = resolvePageSelector(snapshot, target);
+    if (!relPage) {
+      const cKey = target.replace(/^\[\[|\]\]$/g, "").replace(/___/g, "/").toLowerCase();
+      const refs = snapshot.ghostConceptInLinks.get(cKey);
+      if (refs && refs.size > 0) {
+        const hits3 = [];
+        for (const pk of refs) {
+          const page = snapshot.pagesByKey.get(pk);
+          if (page && page.isValidNote && tagFilter(page)) {
+            hits3.push({
+              path: page.path,
+              pathKey: pk,
+              pageName: page.pageName,
+              score: 60,
+              tags: page.signals.tags,
+              reasons: [`\u5F15\u7528\u6982\u5FF5\u6865 [[${snapshot.ghostConcepts.get(cKey) ?? cKey}]]`]
+            });
+          }
+        }
+        return {
+          mode: "concept-backlinks",
+          targetLabel: snapshot.ghostConcepts.get(cKey) ?? target,
+          totalHitCount: hits3.length,
+          hits: hits3.slice(0, limit)
+        };
+      }
+      return {
+        mode: "error",
+        errorMessage: `\u53C2\u8003\u7B14\u8BB0\u6216\u6982\u5FF5\u6865\u6881 "${target}" \u5728\u5F53\u524D\u56FE\u8C31\u4E2D\u4E0D\u5B58\u5728\u3002`,
+        hits: []
+      };
+    }
+    const bridgeInfo = getPageActiveConceptBridge(snapshot, mocIndex, relPage.pathKey);
+    const relScores = computeRelatedScores(snapshot, mocIndex, relPage, Boolean(bridgeInfo));
+    const hits2 = [];
+    for (const [pk, rel] of relScores.entries()) {
+      const page = snapshot.pagesByKey.get(pk);
+      if (!page || !page.isValidNote || !tagFilter(page)) {
+        continue;
+      }
+      const qScore = terms.length > 0 ? scorePageQuery(page, terms, includeContent, hiddenSet) : void 0;
+      if (qScore && qScore.missingTerms.length > 0) {
+        continue;
+      }
+      const hitBridge = getPageActiveConceptBridge(snapshot, mocIndex, pk);
+      hits2.push({
+        path: page.path,
+        pathKey: pk,
+        pageName: page.pageName,
+        score: rel.score + (qScore?.score ?? 0),
+        tags: page.signals.tags,
+        reasons: rel.reasons,
+        conceptBridgeStatus: hitBridge?.status,
+        conceptBridgeBodyChars: hitBridge?.bodyCharCount,
+        conceptRefCount: hitBridge?.refCount
+      });
+    }
+    hits2.sort((a, b) => b.score - a.score || a.pageName.localeCompare(b.pageName, "zh-CN"));
+    return {
+      mode: "related",
+      targetLabel: relPage.pageName,
+      memberships: mocIndex.mocsOfPage.get(relPage.pathKey) ?? [],
+      totalHitCount: hits2.length,
+      hits: hits2.slice(0, limit),
+      isIsolatedNote: relScores.size === 0,
+      conceptBridge: bridgeInfo ? {
+        status: bridgeInfo.status,
+        refCount: bridgeInfo.refCount,
+        bodyCharCount: bridgeInfo.bodyCharCount
+      } : void 0
+    };
+  }
+  const hits = [];
+  const partialHits = [];
+  for (const page of snapshot.pagesByKey.values()) {
+    if (!page.isValidNote || !tagFilter(page)) {
+      continue;
+    }
+    const isSameName = requestedKeys.size > 0 && requestedKeys.has(page.pageName.toLowerCase());
+    if (terms.length === 0) {
+      hits.push({
+        path: page.path,
+        pathKey: page.pathKey,
+        pageName: page.pageName,
+        score: isSameName ? 1e3 : 50,
+        tags: page.signals.tags,
+        reasons: isSameName ? ["\u540C\u540D\u4E3B\u9898\u9875"] : ["\u6807\u7B7E\u5339\u914D"],
+        isSameNameTopicPage: isSameName,
+        topicPreview: isSameName ? extractTagPagePreview(page) : void 0
+      });
+      continue;
+    }
+    const scored = scorePageQuery(page, terms, includeContent, hiddenSet);
+    const hitBridge = getPageActiveConceptBridge(snapshot, mocIndex, page.pathKey);
+    if (scored.missingTerms.length === 0) {
+      hits.push({
+        path: page.path,
+        pathKey: page.pathKey,
+        pageName: page.pageName,
+        score: scored.score + (isSameName ? 200 : 0),
+        tags: page.signals.tags,
+        reasons: scored.reason ? [scored.reason] : [],
+        isSameNameTopicPage: isSameName,
+        topicPreview: isSameName ? extractTagPagePreview(page) : void 0,
+        conceptBridgeStatus: hitBridge?.status,
+        conceptBridgeBodyChars: hitBridge?.bodyCharCount,
+        conceptRefCount: hitBridge?.refCount
+      });
+    } else if (scored.matchedTerms.length > 0) {
+      partialHits.push({
+        path: page.path,
+        pathKey: page.pathKey,
+        pageName: page.pageName,
+        score: scored.score,
+        tags: page.signals.tags,
+        reasons: [`\u90E8\u5206\u547D\u4E2D\uFF08${scored.matchedTerms.length}/${terms.length}\uFF09`],
+        missingTerms: scored.missingTerms
+      });
+    }
+  }
+  hits.sort((a, b) => b.score - a.score || a.pageName.localeCompare(b.pageName, "zh-CN"));
+  partialHits.sort((a, b) => b.score - a.score || a.pageName.localeCompare(b.pageName, "zh-CN"));
+  const conceptHints = [];
+  if (terms.length > 0) {
+    for (const [bridgeKey, info] of snapshot.conceptBridges.entries()) {
+      if (!isActiveConceptBridge(info, mocIndex)) {
+        continue;
+      }
+      if (terms.some((t2) => info.display.toLowerCase().includes(t2))) {
+        const refKeys = snapshot.conceptBridgeInLinks.get(bridgeKey) ?? /* @__PURE__ */ new Set();
+        const samplePages = [...refKeys].map((k) => snapshot.pagesByKey.get(k)?.pageName).filter((n) => Boolean(n)).slice(0, 5);
+        conceptHints.push({
+          name: info.display,
+          refCount: info.refCount,
+          samplePages,
+          status: info.status,
+          bodyCharCount: info.bodyCharCount
+        });
+      }
+    }
+    conceptHints.sort((a, b) => b.refCount - a.refCount || a.name.localeCompare(b.name, "zh-CN"));
+  }
+  let suggested;
+  if (hits.length === 0 && rawTags.length > 0) {
+    const pool = [
+      .../* @__PURE__ */ new Set([
+        ...[...snapshot.pagesByKey.values()].flatMap((p) => p.signals.tags),
+        ...tagTree ? [...tagTree.allNodes.values()] : []
+      ])
+    ];
+    suggested = [...new Set(rawTags.flatMap((tag) => suggestTags(tag, pool, 3)))].slice(0, 6);
+  }
+  return {
+    mode: "search",
+    totalHitCount: hits.length,
+    hits: hits.slice(0, limit),
+    fallbackPartialHits: hits.length === 0 && partialHits.length > 0 ? partialHits.slice(0, 5) : void 0,
+    conceptHints: conceptHints.length > 0 ? conceptHints.slice(0, 5) : void 0,
+    suggestedTags: suggested && suggested.length > 0 ? suggested : void 0,
+    queryTerms: terms,
+    usedTags: rawTags
+  };
+}
+
+// src/core/noteSearchRender.ts
+function finalizeWithinBudget(lines, maxChars, hintText) {
+  const full = lines.join("\n").trimEnd();
+  if (full.length <= maxChars) {
+    return full;
+  }
+  const footer = `
+
+${hintText ?? t("(output exceeded the {0} character limit and was truncated)", maxChars)}`;
+  const bodyBudget = Math.max(0, maxChars - footer.length);
+  const kept = [];
+  let length = 0;
+  for (const line of lines) {
+    const nextLen = length + (kept.length > 0 ? 1 : 0) + line.length;
+    if (nextLen > bodyBudget) {
+      break;
+    }
+    kept.push(line);
+    length = nextLen;
+  }
+  return `${kept.join("\n").trimEnd()}${footer}`;
+}
+function renderTagList(result, options = {}) {
+  const limit = Math.max(1, Math.min(Math.trunc(options.limit ?? 200), 200));
+  const maxChars = options.maxChars ?? 2e4;
+  const lines = [];
+  if (options.showHeader) {
+    lines.push(`## [${result.graphName}]`);
+  }
+  lines.push(
+    t(
+      "Valid notes: {0}, tagged: {1}.",
+      result.validNoteCount,
+      result.taggedNoteCount
+    )
+  );
+  lines.push("");
+  lines.push(t("### Tag Outline"));
+  if (result.tagCounts.size === 0) {
+    lines.push(`- ${t("(no tags found)")}`);
+  } else {
+    const renderedKeys = /* @__PURE__ */ new Set();
+    let count = 0;
+    const formatTag = (display, key) => {
+      renderedKeys.add(key);
+      const bucket = result.tagCounts.get(key);
+      const n = bucket?.count ?? 0;
+      const status = bucket?.pageStatus === "missing" ? ` [${t("no topic page")}]` : bucket?.pageStatus === "placeholder" ? ` [${t("placeholder page")}]` : "";
+      return `${display} (${n})${status}`;
+    };
+    if (result.hasTagTree && result.tagTree) {
+      for (const line of renderOutlineListTree(result.tagTree, formatTag)) {
+        if (count >= limit) {
+          break;
+        }
+        lines.push(line);
+        count += 1;
+      }
+    }
+    const extras = [...result.tagCounts.entries()].filter(([key]) => !renderedKeys.has(key)).sort((a, b) => b[1].count - a[1].count || a[1].display.localeCompare(b[1].display, "zh-CN"));
+    for (const [key, bucket] of extras) {
+      if (count >= limit) {
+        lines.push(t("... ({0} more tag(s) omitted; increase limit to view all)", extras.length));
+        break;
+      }
+      lines.push(`- ${formatTag(bucket.display, key)}`);
+      count += 1;
+    }
+  }
+  lines.push("");
+  lines.push(t("### Registered MOC Outline (for `inMoc`)"));
+  if (!result.hasMocTree || !result.mocTree) {
+    lines.push(`- ${t("(no outline-assistant/moc-tree.md configured; pass any note name to `inMoc` for a single-level view)")}`);
+  } else {
+    const mocByNameKey = /* @__PURE__ */ new Map();
+    for (const info of result.mocCounts.values()) {
+      mocByNameKey.set(toTagKey(info.display), info);
+    }
+    if (result.mocTree.indexPage) {
+      const idxInfo = mocByNameKey.get(toTagKey(result.mocTree.indexPage));
+      lines.push(
+        `- ${result.mocTree.indexPage} (${idxInfo?.validCount ?? 0}) [${t("index")}]`
+      );
+    }
+    const mocLines = renderOutlineListTree(result.mocTree, (display, key) => {
+      const info = mocByNameKey.get(key);
+      const suffix = info?.isIndex ? ` [${t("index")}]` : "";
+      return `${display} (${info?.validCount ?? 0})${suffix}`;
+    });
+    lines.push(...mocLines);
+  }
+  if (options.includeIssues && (result.tagAudit || result.mocAudit)) {
+    lines.push("");
+    lines.push(t("### Health Check"));
+    appendAuditLines(lines, result);
+  }
+  return finalizeWithinBudget(
+    lines,
+    maxChars,
+    t("(output exceeded the {0} character limit; try lowering `limit` or specifying `graphRoot`)", maxChars)
+  );
+}
+function appendAuditLines(lines, result) {
+  const ta = result.tagAudit;
+  const ma = result.mocAudit;
+  let hasIssue = false;
+  if (ta) {
+    if (ta.unregisteredTags.length > 0) {
+      hasIssue = true;
+      lines.push(`- ${t("Unregistered tags ({0}): {1}", ta.unregisteredTags.length, ta.unregisteredTags.map((x) => `${x.tag}(${x.count})`).join(", "))}`);
+    }
+    if (ta.danglingTreeTags.length > 0) {
+      hasIssue = true;
+      lines.push(`- ${t("Dangling tags in tag-tree.md ({0}): {1}", ta.danglingTreeTags.length, ta.danglingTreeTags.join(", "))}`);
+    }
+    if (ta.missingParentIssues.length > 0) {
+      hasIssue = true;
+      const sample = ta.missingParentIssues.slice(0, 15).map((i) => `${i.filePath}: ${i.childTag} \u2190 ${i.missingParents.join("/")}`);
+      lines.push(`- ${t("Notes missing parent tags ({0}): {1}", ta.missingParentIssues.length, sample.join("; "))}`);
+    }
+    if (ta.suspectedBadSeparators.length > 0) {
+      hasIssue = true;
+      lines.push(`- ${t('Suspected bad separators ({0}): {1} (use full-width comma "\uFF0C" to separate multiple tags; if it is one valid tag, register it in tag-tree.md to exempt it)', ta.suspectedBadSeparators.length, ta.suspectedBadSeparators.map((x) => x.tag).join(", "))}`);
+    }
+    if (ta.caseMismatches.length > 0) {
+      hasIssue = true;
+      lines.push(`- ${t("Case mismatches ({0}): {1}", ta.caseMismatches.length, ta.caseMismatches.map((x) => `${x.variant} \u2260 ${x.canonical}`).join(", "))}`);
+    }
+    if (ta.treeCycles.length > 0) {
+      hasIssue = true;
+      lines.push(`- ${t("Tag tree cycles: {0}", ta.treeCycles.map((c) => c.path.join(" \u2192 ")).join("; "))}`);
+    }
+  }
+  if (ma) {
+    if (ma.missingIndexPage) {
+      hasIssue = true;
+      lines.push(`- ${t("Missing index:: page in moc-tree.md: {0}", ma.missingIndexPage)}`);
+    }
+    if (ma.missingMocPages.length > 0) {
+      hasIssue = true;
+      lines.push(`- ${t("Missing pages in moc-tree.md ({0}): {1}", ma.missingMocPages.length, ma.missingMocPages.join(", "))}`);
+    }
+    if (ma.treeCycles.length > 0) {
+      hasIssue = true;
+      lines.push(`- ${t("MOC tree cycles: {0}", ma.treeCycles.map((c) => c.path.join(" \u2192 ")).join("; "))}`);
+    }
+  }
+  if (!hasIssue) {
+    lines.push(`- ${t("No issues found.")}`);
+  }
+}
+function renderSkeletonLines(sections) {
+  if (sections.length === 0) {
+    return [`- ${t("(empty MOC)")}`];
+  }
+  const lines = [];
+  for (const section of sections) {
+    const conceptText = section.conceptCount > 0 ? `, ${t("{0} concept link(s)", section.conceptCount)}` : "";
+    lines.push(`- ${section.title} (${t("{0} note(s)", section.validNoteCount)}${conceptText})`);
+    for (const sub of section.subMocs) {
+      lines.push(`  - [${t("MOC")}] ${sub.name} (${t("{0} note(s)", sub.validNoteCount)})`);
+    }
+  }
+  return lines;
+}
+function formatHitLine(hit, index, formatPath) {
+  const badges = [];
+  if (hit.isSameNameTopicPage) {
+    badges.push(`[${t("same-name topic page")}]`);
+  }
+  if (hit.isRegisteredMoc) {
+    badges.push(`[${t('MOC \xB7 {0} entries, pass inMoc: "{1}" for skeleton', hit.mocEntryCount ?? 0, hit.pageName)}]`);
+  } else if (hit.unregisteredHighOutlinkCount !== void 0) {
+    badges.push(`[${t("unregistered, {0} outlinks", hit.unregisteredHighOutlinkCount)}]`);
+  }
+  if (hit.conceptBridgeStatus && !hit.isConceptEntry) {
+    badges.push(`[${t("concept bridge \xB7 {0} ref(s)", hit.conceptRefCount ?? 0)}]`);
+  }
+  if (hit.viaTreeMount) {
+    badges.push(`[${t("tree mount")}]`);
+  }
+  if ((hit.alsoAtCount ?? 0) > 0) {
+    badges.push(`[${t("also at {0} other place(s)", hit.alsoAtCount ?? 0)}]`);
+  }
+  const loc = hit.isConceptEntry ? hit.pageName : `${hit.pageName} (${formatPath(hit.path)})`;
+  const tagSuffix = hit.tags.length > 0 ? `  tags: ${hit.tags.join("\uFF0C")}` : "";
+  const badgeSuffix = badges.length > 0 ? ` ${badges.join(" ")}` : "";
+  const out = [`${index + 1}. ${loc}${badgeSuffix}${tagSuffix}`];
+  if (hit.reasons.length > 0) {
+    out.push(`   ${hit.reasons.join(" \xB7 ")}`);
+  }
+  if (hit.topicPreview) {
+    out.push(`   ${t("Topic first-block preview: {0}", hit.topicPreview)}`);
+  }
+  if (hit.missingTerms && hit.missingTerms.length > 0) {
+    out.push(`   ${t("Missing terms: {0}", hit.missingTerms.join(", "))}`);
+  }
+  return out;
+}
+function renderNoteFind(result, options = {}) {
+  const maxChars = options.maxChars ?? 2e4;
+  const formatPath = options.formatPath ?? ((p) => p.replace(/\\/g, "/"));
+  const lines = [];
+  if (result.mode === "usage") {
+    return [
+      t("Please pass at least one filter to #noteFind:"),
+      `1. ${t("`inMoc` (optionally with `query` / `tags`) \u2014 browse or search within a registered MOC.")}`,
+      `2. ${t("`relatedTo` (note name/path or concept bridge) \u2014 find linked notes, cross-note block refs, siblings, shared tags & concept bridges.")}`,
+      `3. ${t('`tags` (strictly front-matter `tags::`, with `tagMode: "all" | "any"` and `includeChildren`).')}`,
+      `4. ${t("`query` (space-separated short terms, co-occurrence ranked).")}`
+    ].join("\n");
+  }
+  if (result.mode === "error") {
+    return result.errorMessage ?? t("No matching result.");
+  }
+  if (result.mode === "skeleton") {
+    lines.push(t('MOC skeleton for "{0}":', result.mocName ?? ""));
+    lines.push("");
+    lines.push(...renderSkeletonLines(result.skeleton ?? []));
+    return finalizeWithinBudget(lines, maxChars);
+  }
+  if (result.mode === "concept-backlinks") {
+    const total2 = result.totalHitCount ?? result.hits.length;
+    lines.push(
+      total2 > result.hits.length ? t('Concept bridge "[[{0}]]" (no page file yet) is referenced by {1} note(s), showing first {2}:', result.targetLabel ?? "", total2, result.hits.length) : t('Concept bridge "[[{0}]]" (no page file yet) is referenced by {1} note(s):', result.targetLabel ?? "", result.hits.length)
+    );
+    lines.push("");
+    result.hits.forEach((hit, idx) => lines.push(...formatHitLine(hit, idx, formatPath)));
+    return finalizeWithinBudget(lines, maxChars);
+  }
+  if (result.mode === "related") {
+    const total2 = result.totalHitCount ?? result.directRelatedCount ?? result.hits.length;
+    if (result.mocName) {
+      lines.push(
+        total2 > result.hits.length ? t('Direct relations to "{0}" inside MOC "{1}": {2}, showing first {3}.', result.targetLabel ?? "", result.mocName, total2, result.hits.length) : t('Direct relations to "{0}" inside MOC "{1}": {2}.', result.targetLabel ?? "", result.mocName, result.directRelatedCount ?? result.hits.length)
+      );
+    } else {
+      lines.push(
+        total2 > result.hits.length ? t('Notes related to "{0}": {1}, showing first {2} (increase `limit` or add filters to narrow down).', result.targetLabel ?? "", total2, result.hits.length) : t('Notes related to "{0}": {1}.', result.targetLabel ?? "", result.hits.length)
+      );
+    }
+    if (result.conceptBridge) {
+      const statusLabel = result.conceptBridge.status === "placeholder" ? t("placeholder page") : t("short note \xB7 {0} chars", result.conceptBridge.bodyCharCount);
+      lines.push(
+        t(
+          "Concept bridge ({0}, referenced by {1} note(s)); direct references are ranked first.",
+          statusLabel,
+          result.conceptBridge.refCount
+        )
+      );
+    }
+    if (result.memberships && result.memberships.length > 0) {
+      const nav = result.memberships.map((m) => {
+        const tag = m.viaTreeMount ? ` [${t("tree mount")}]` : "";
+        return `${m.mocName}${m.sectionPath ? ` \u203A ${m.sectionPath}` : ""}${tag}`;
+      });
+      lines.push(t("Belongs to MOC: {0}", nav.join(" | ")));
+    }
+    if (result.isIsolatedNote) {
+      lines.push(t("This note appears isolated (no links, block refs, MOC siblings, shared tags, or concept bridges). Try `query` instead."));
+    }
+    lines.push("");
+    result.hits.forEach((hit, idx) => lines.push(...formatHitLine(hit, idx, formatPath)));
+    if (result.fallbackSkeleton && result.fallbackSkeleton.length > 0) {
+      lines.push("");
+      lines.push(t('Fewer than 3 direct relations found. Skeleton of "{0}" is attached below:', result.mocName ?? ""));
+      lines.push(...renderSkeletonLines(result.fallbackSkeleton));
+    }
+    return finalizeWithinBudget(lines, maxChars);
+  }
+  const scope = result.mocName ? t(' inside MOC "{0}"', result.mocName) : "";
+  const total = result.totalHitCount ?? result.hits.length;
+  lines.push(
+    total > result.hits.length ? t("Found {0} note(s){1}, showing first {2} (increase `limit` or add filters to narrow down).", total, scope, result.hits.length) : t("Found {0} note(s){1}.", result.hits.length, scope)
+  );
+  if (result.originBodyMatched) {
+    lines.push(t('Note: the starting MOC page "{0}" itself also matches the query in its body.', result.mocName ?? ""));
+  }
+  if (result.budgetHit) {
+    lines.push(t("Note: MOC traversal hit the 500-node budget; add more keywords or lower `maxMocDepth`."));
+  }
+  if (result.conceptHints && result.conceptHints.length > 0) {
+    lines.push("");
+    lines.push(t("Matching concept bridges:"));
+    for (const hint of result.conceptHints) {
+      const statusLabel = hint.status === "placeholder" ? t("placeholder page") : hint.status === "short" ? t("short note \xB7 {0} chars", hint.bodyCharCount ?? 0) : t("no page file yet");
+      lines.push(`- [[${hint.name}]] (${statusLabel}, ${t("{0} ref(s)", hint.refCount)}): ${hint.samplePages.join(", ")}`);
+    }
+  }
+  lines.push("");
+  if (result.hits.length === 0) {
+    lines.push(t("No exact matches found."));
+    if (result.suggestedTags && result.suggestedTags.length > 0) {
+      lines.push(t("Did you mean tag(s): {0}?", result.suggestedTags.join(", ")));
+    }
+    if (result.fallbackPartialHits && result.fallbackPartialHits.length > 0) {
+      lines.push("");
+      lines.push(t("Partial matches (consider splitting Chinese terms with spaces):"));
+      result.fallbackPartialHits.forEach((hit, idx) => lines.push(...formatHitLine(hit, idx, formatPath)));
+    }
+  } else {
+    result.hits.forEach((hit, idx) => lines.push(...formatHitLine(hit, idx, formatPath)));
+    if ((result.ancestorOnlyExtraCount ?? 0) > 0) {
+      lines.push("");
+      lines.push(t("({0} more note(s) matched only via ancestor MOC name; add keywords to narrow down.)", result.ancestorOnlyExtraCount ?? 0));
+    }
+  }
+  return finalizeWithinBudget(
+    lines,
+    maxChars,
+    t("(output exceeded the {0} character limit; try lowering `limit` or adding filters)", maxChars)
+  );
+}
+
+// src/mcp/assistantFiles.ts
+var fs6 = __toESM(require("node:fs"));
+var path15 = __toESM(require("node:path"));
+function stripUtf8Bom(text) {
+  return text.charCodeAt(0) === 65279 ? text.slice(1) : text;
+}
+function readAssistantOutlineFile(graphRoot, fileName) {
+  const filePath = path15.join(graphRoot, ASSISTANT_DIR_NAME, fileName);
+  try {
+    const raw = fs6.readFileSync(filePath, "utf8");
+    return stripUtf8Bom(raw);
+  } catch (error2) {
+    const code = error2?.code;
+    if (code !== "ENOENT") {
+      console.error(
+        `[tine-block-ref] \u8BFB\u53D6\u914D\u7F6E\u6587\u4EF6\u5931\u8D25 (${filePath})\uFF0C\u5C06\u6309\u672A\u914D\u7F6E\u964D\u7EA7:`,
+        error2 instanceof Error ? error2.message : String(error2)
+      );
+    }
+    return void 0;
+  }
+}
+function loadAssistantTrees(graphRoot) {
+  const tagFilePath = path15.join(graphRoot, ASSISTANT_DIR_NAME, "tag-tree.md");
+  const mocFilePath = path15.join(graphRoot, ASSISTANT_DIR_NAME, "moc-tree.md");
+  const tagRaw = readAssistantOutlineFile(graphRoot, "tag-tree.md");
+  const mocRaw = readAssistantOutlineFile(graphRoot, "moc-tree.md");
+  return {
+    tagTree: tagRaw !== void 0 ? parseOutlineListTree(tagRaw, {
+      stripHashPrefix: true,
+      filePath: tagFilePath
+    }) : void 0,
+    mocTree: mocRaw !== void 0 ? parseOutlineListTree(mocRaw, {
+      stripHashPrefix: false,
+      filePath: mocFilePath,
+      inferSingleRootAsIndex: true
+    }) : void 0
+  };
+}
+
+// src/mcp/tools/noteFind.ts
+function normalizeTagsInput(raw) {
+  if (typeof raw === "string") {
+    return raw.trim() ? [raw.trim()] : [];
+  }
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  return raw.filter((item) => typeof item === "string").map((item) => item.trim()).filter((item) => item.length > 0);
+}
+function normalizeSelectorIfPath(raw) {
+  if (typeof raw !== "string") {
+    return { value: void 0, isAbsolutePath: false };
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { value: void 0, isAbsolutePath: false };
+  }
+  if (trimmed.startsWith("file://") || path16.isAbsolute(trimmed)) {
+    const converted = normalizeRootInput(trimmed);
+    return {
+      value: converted ?? trimmed,
+      isAbsolutePath: converted !== void 0
+    };
+  }
+  return { value: trimmed, isAbsolutePath: false };
+}
+async function tryAutoRegisterForAbsoluteSelector(ctx, localPath) {
+  const detected = detectGraphRoot(localPath);
+  if (detected && isGraphRoot(detected)) {
+    await ctx.graphs.registerGraphRoot(detected);
+  }
+}
+function formatAmbiguousError(selector, matches) {
+  const list = matches.map((m) => `  - ${m.graph.graphRoot}`).join("\n");
+  return t(
+    '"{0}" matches notes in multiple graphs. Please pass `graphRoot` to disambiguate:\n{1}',
+    selector,
+    list
+  );
+}
+function routeScopedTarget(contexts, relatedTo, inMoc) {
+  if (relatedTo) {
+    const relMatches = contexts.filter(
+      (item) => resolvePageSelector(item.snapshot, relatedTo) !== void 0
+    );
+    if (relMatches.length > 1) {
+      return { error: formatAmbiguousError(relatedTo, relMatches) };
+    }
+    if (relMatches.length === 1) {
+      const targetCtx = relMatches[0];
+      if (inMoc) {
+        const mocInSame = resolvePageSelector(targetCtx.snapshot, inMoc);
+        if (!mocInSame) {
+          const mocInOther = contexts.filter(
+            (item) => item !== targetCtx && resolvePageSelector(item.snapshot, inMoc) !== void 0
+          );
+          if (mocInOther.length > 0) {
+            return {
+              error: t(
+                'Refused cross-graph query: relatedTo "{0}" belongs to graph "{1}", while inMoc "{2}" is in another graph ({3}).',
+                relatedTo,
+                targetCtx.graph.graphRoot,
+                inMoc,
+                mocInOther.map((c) => c.graph.graphRoot).join(", ")
+              )
+            };
+          }
+        }
+      }
+      return { kind: "single", context: targetCtx };
+    }
+    if (!inMoc) {
+      const cKey = relatedTo.replace(/^\[\[|\]\]$/g, "").replace(/___/g, "/").toLowerCase();
+      const conceptMatches = contexts.filter((item) => item.snapshot.ghostConceptInLinks.has(cKey));
+      if (conceptMatches.length === 1) {
+        return { kind: "single", context: conceptMatches[0] };
+      }
+      if (conceptMatches.length > 1) {
+        return { kind: "concept-multi", contexts: conceptMatches };
+      }
+    }
+    return {
+      error: t('Note or concept bridge "{0}" was not found in any scoped graph.', relatedTo)
+    };
+  }
+  const mocMatches = contexts.filter(
+    (item) => resolvePageSelector(item.snapshot, inMoc) !== void 0
+  );
+  if (mocMatches.length > 1) {
+    return { error: formatAmbiguousError(inMoc, mocMatches) };
+  }
+  if (mocMatches.length === 1) {
+    return { kind: "single", context: mocMatches[0] };
+  }
+  return {
+    error: t('MOC page "{0}" was not found in any scoped graph.', inMoc)
+  };
+}
+async function runNoteFind(ctx, input) {
+  const tags = normalizeTagsInput(input.tags);
+  const query = typeof input.query === "string" ? input.query.trim() || void 0 : void 0;
+  const relNorm = normalizeSelectorIfPath(input.relatedTo);
+  const mocNorm = normalizeSelectorIfPath(input.inMoc);
+  const relatedTo = relNorm.value;
+  const inMoc = mocNorm.value;
+  if (!query && tags.length === 0 && !relatedTo && !inMoc) {
+    return mcpText(renderNoteFind({ mode: "usage", hits: [] }));
+  }
+  const hasExplicitRoot = typeof input.graphRoot === "string" && input.graphRoot.trim().length > 0;
+  if (!hasExplicitRoot) {
+    if (relNorm.isAbsolutePath && relatedTo) {
+      await tryAutoRegisterForAbsoluteSelector(ctx, relatedTo);
+    }
+    if (mocNorm.isAbsolutePath && inMoc) {
+      await tryAutoRegisterForAbsoluteSelector(ctx, inMoc);
+    }
+  }
+  const scoped = await resolveScopedGraphsForMcp(ctx.graphs, input.graphRoot);
+  if ("error" in scoped) {
+    return mcpText(scoped.error);
+  }
+  if (scoped.graphs.length === 0) {
+    return mcpText(t("No Tine graph is currently indexed."));
+  }
+  await ctx.graphs.refreshStaleAll();
+  const limit = Math.max(1, Math.min(Math.trunc(input.limit ?? 20), 50));
+  const maxMocDepth = Math.max(1, Math.min(Math.trunc(input.maxMocDepth ?? 3), 5));
+  const contexts = scoped.graphs.map((graph) => {
+    const { tagTree, mocTree } = loadAssistantTrees(graph.graphRoot);
+    const snapshot = buildGraphLinkSnapshot(graph.graphRoot, graph.index);
+    return { graph, snapshot, tagTree, mocTree };
+  });
+  const baseQuery = {
+    query,
+    tags,
+    tagMode: input.tagMode === "any" ? "any" : "all",
+    includeChildren: input.includeChildren === true,
+    maxMocDepth,
+    includeContent: input.includeContent !== false,
+    limit
+  };
+  const maxChars = ctx.config.maxOutputChars;
+  if (relatedTo || inMoc) {
+    const routed = routeScopedTarget(contexts, relatedTo, inMoc);
+    if ("error" in routed) {
+      return mcpText(routed.error);
+    }
+    if (routed.kind === "concept-multi") {
+      const displayNames = buildGraphDisplayNameMap(
+        routed.contexts.map((item2) => item2.graph.graphRoot)
+      );
+      const perGraphChars = Math.max(1e3, Math.floor(maxChars / routed.contexts.length));
+      const parts = [];
+      for (const item2 of routed.contexts) {
+        const res = findNotes(item2.snapshot, { ...baseQuery, relatedTo }, item2.tagTree, item2.mocTree);
+        const label = displayNames.get(normalizeGraphKey(item2.graph.graphRoot)) ?? path16.basename(item2.graph.graphRoot);
+        parts.push(
+          `## [${label}]
+${renderNoteFind(res, {
+            maxChars: perGraphChars,
+            formatPath: (p) => ctx.graphs.formatDisplayPath(p, item2.graph.graphRoot)
+          })}`
+        );
+      }
+      return mcpText(truncateText(parts.join("\n\n"), maxChars));
+    }
+    const item = routed.context;
+    const result = findNotes(
+      item.snapshot,
+      { ...baseQuery, relatedTo, inMoc },
+      item.tagTree,
+      item.mocTree
+    );
+    const rendered2 = renderNoteFind(result, {
+      maxChars,
+      formatPath: (p) => ctx.graphs.formatDisplayPath(p, item.graph.graphRoot)
+    });
+    return mcpText(truncateText(rendered2, maxChars));
+  }
+  if (contexts.length === 1) {
+    const item = contexts[0];
+    const result = findNotes(item.snapshot, baseQuery, item.tagTree, item.mocTree);
+    const rendered2 = renderNoteFind(result, {
+      maxChars,
+      formatPath: (p) => ctx.graphs.formatDisplayPath(p, item.graph.graphRoot)
+    });
+    return mcpText(truncateText(rendered2, maxChars));
+  }
+  const mergedHits = [];
+  const mergedPartial = [];
+  const conceptHints = [];
+  const suggestedTags = /* @__PURE__ */ new Set();
+  let totalHitCount = 0;
+  for (const item of contexts) {
+    const res = findNotes(item.snapshot, { ...baseQuery, limit: 50 }, item.tagTree, item.mocTree);
+    totalHitCount += res.totalHitCount ?? res.hits.length;
+    for (const hit of res.hits) {
+      mergedHits.push({ hit, root: item.graph.graphRoot });
+    }
+    for (const pHit of res.fallbackPartialHits ?? []) {
+      mergedPartial.push({ hit: pHit, root: item.graph.graphRoot });
+    }
+    conceptHints.push(...res.conceptHints ?? []);
+    for (const st of res.suggestedTags ?? []) {
+      suggestedTags.add(st);
+    }
+  }
+  mergedHits.sort(
+    (a, b) => b.hit.score - a.hit.score || a.hit.pageName.localeCompare(b.hit.pageName, "zh-CN")
+  );
+  mergedPartial.sort(
+    (a, b) => b.hit.score - a.hit.score || a.hit.pageName.localeCompare(b.hit.pageName, "zh-CN")
+  );
+  const pathOwner = /* @__PURE__ */ new Map();
+  for (const entry of [...mergedHits, ...mergedPartial]) {
+    if (entry.hit.path) {
+      pathOwner.set(entry.hit.path, entry.root);
+    }
+  }
+  const combined = {
+    mode: "search",
+    totalHitCount,
+    hits: mergedHits.slice(0, limit).map((x) => x.hit),
+    fallbackPartialHits: mergedHits.length === 0 && mergedPartial.length > 0 ? mergedPartial.slice(0, 5).map((x) => x.hit) : void 0,
+    conceptHints: conceptHints.length > 0 ? conceptHints.sort((a, b) => b.refCount - a.refCount).slice(0, 5) : void 0,
+    suggestedTags: suggestedTags.size > 0 ? [...suggestedTags].slice(0, 6) : void 0
+  };
+  const rendered = renderNoteFind(combined, {
+    maxChars,
+    formatPath: (p) => {
+      const owner = pathOwner.get(p);
+      return owner ? ctx.graphs.formatDisplayPath(p, owner) : p;
+    }
+  });
+  return mcpText(truncateText(rendered, maxChars));
+}
+
+// src/mcp/tools/tagList.ts
+var path17 = __toESM(require("node:path"));
+async function runTagList(ctx, input) {
+  const scoped = await resolveScopedGraphsForMcp(ctx.graphs, input.graphRoot);
+  if ("error" in scoped) {
+    return mcpText(scoped.error);
+  }
+  if (scoped.graphs.length === 0) {
+    return mcpText(t("No Tine graph is currently indexed."));
+  }
+  await ctx.graphs.refreshStaleAll();
+  const limit = Math.max(1, Math.min(Math.trunc(input.limit ?? 200), 200));
+  const includeIssues = input.includeIssues === true;
+  const multi = scoped.graphs.length > 1;
+  const displayNames = buildGraphDisplayNameMap(scoped.graphs.map((g) => g.graphRoot));
+  const perGraphChars = Math.max(1e3, Math.floor(ctx.config.maxOutputChars / scoped.graphs.length));
+  const sections = [];
+  for (const graph of scoped.graphs) {
+    const { tagTree, mocTree } = loadAssistantTrees(graph.graphRoot);
+    const snapshot = buildGraphLinkSnapshot(graph.graphRoot, graph.index);
+    const displayName = displayNames.get(normalizeGraphKey(graph.graphRoot)) ?? path17.basename(graph.graphRoot);
+    const data = listTags(displayName, snapshot, tagTree, mocTree, includeIssues);
+    sections.push(
+      renderTagList(data, {
+        limit,
+        includeIssues,
+        showHeader: multi,
+        maxChars: perGraphChars
+      })
+    );
+  }
+  const combined = sections.join("\n\n");
+  return mcpText(truncateText(combined, ctx.config.maxOutputChars));
+}
+
 // src/mcp/server.ts
 function createBlockRefMcpServer(ctx) {
   const server = new McpServer({
     name: "tine-block-ref",
-    version: "0.1.0"
+    version: "0.6.1"
   });
   server.registerTool(
     "blockRef",
@@ -26862,7 +29600,7 @@ function createBlockRefMcpServer(ctx) {
   server.registerTool(
     "blockFind",
     {
-      description: "Search blocks by keywords, list headings (headingsOnly), or inspect a note outline with line ranges (outline: true).",
+      description: "Search blocks by keywords, list headings (headingsOnly), or inspect a note outline with line ranges (outline: true). Use noteFind to discover notes by tag/MOC/relation/topic across the vault; use blockFind for searching specific blocks or inspecting one note's outline.",
       inputSchema: {
         query: external_exports.string().optional().describe("Space-separated keywords to match."),
         filePath: external_exports.string().optional().describe("Scope search to a single note or build its outline."),
@@ -26928,6 +29666,37 @@ function createBlockRefMcpServer(ctx) {
       }
     },
     async (args) => runBlockCheck(ctx, args)
+  );
+  server.registerTool(
+    "tagList",
+    {
+      description: "List controlled tag outline (with note counts and topic-page status) and registered MOC outline from outline-assistant/ (degrades gracefully if unconfigured). Set includeIssues: true to audit tag-tree.md and moc-tree.md.",
+      inputSchema: {
+        graphRoot: external_exports.string().optional().describe("Optional graph root path or unique graph folder name."),
+        includeIssues: external_exports.boolean().optional().describe("Audit outline-assistant/tag-tree.md and moc-tree.md for issues (default false)."),
+        limit: external_exports.number().int().min(1).max(200).optional().describe("Max tags to display (default 200).")
+      }
+    },
+    async (args) => runTagList(ctx, args)
+  );
+  server.registerTool(
+    "noteFind",
+    {
+      description: "Discover notes across the vault using front-matter tags, registered/unregistered MOC trees (inMoc), 6-signal relations & concept bridges (relatedTo), or co-occurrence ranked keywords (query).",
+      inputSchema: {
+        query: external_exports.string().optional().describe("Space-separated short keywords (strict AND, not OR \u2014 avoid chaining synonyms)."),
+        tags: external_exports.union([external_exports.array(external_exports.string()), external_exports.string()]).optional().describe("Front-matter tags:: filter (array of tag names, or single tag string)."),
+        tagMode: external_exports.enum(["all", "any"]).optional().describe("Match all tags or any tag (default all)."),
+        includeChildren: external_exports.boolean().optional().describe("Expand child tags from outline-assistant/tag-tree.md (default false)."),
+        relatedTo: external_exports.string().optional().describe("Note name, path, file:// URI, or concept bridge name for relation/backlink discovery."),
+        inMoc: external_exports.string().optional().describe("MOC page name, path, or file:// URI to browse skeleton or search inside its tree."),
+        maxMocDepth: external_exports.number().int().min(1).max(5).optional().describe("Max MOC recursion depth (default 3)."),
+        includeContent: external_exports.boolean().optional().describe("Search note body text in addition to titles/tags (default true)."),
+        limit: external_exports.number().int().min(1).max(50).optional().describe("Max results to return (default 20)."),
+        graphRoot: external_exports.string().optional().describe("Optional graph root path or unique graph folder name.")
+      }
+    },
+    async (args) => runNoteFind(ctx, args)
   );
   return server;
 }

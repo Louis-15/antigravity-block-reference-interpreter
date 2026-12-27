@@ -27,12 +27,14 @@ import { runBlockNewId } from './tools/blockNewId';
 import { runBlockNote } from './tools/blockNote';
 import { runBlockRef } from './tools/blockRef';
 import type { McpToolContext } from './tools/common';
+import { runNoteFind } from './tools/noteFind';
+import { runTagList } from './tools/tagList';
 
-/** 创建并注册全部 8 个 MCP 工具的 McpServer 实例（供启动入口与单测共用）。 */
+/** 创建并注册全部 10 个 MCP 工具的 McpServer 实例（供启动入口与单测共用）。 */
 export function createBlockRefMcpServer(ctx: McpToolContext): McpServer {
 	const server = new McpServer({
 		name: 'tine-block-ref',
-		version: '0.1.0',
+		version: '0.6.1',
 	});
 
 	server.registerTool(
@@ -100,7 +102,7 @@ export function createBlockRefMcpServer(ctx: McpToolContext): McpServer {
 		'blockFind',
 		{
 			description:
-				'Search blocks by keywords, list headings (headingsOnly), or inspect a note outline with line ranges (outline: true).',
+				'Search blocks by keywords, list headings (headingsOnly), or inspect a note outline with line ranges (outline: true). Use noteFind to discover notes by tag/MOC/relation/topic across the vault; use blockFind for searching specific blocks or inspecting one note\'s outline.',
 			inputSchema: {
 				query: z.string().optional().describe('Space-separated keywords to match.'),
 				filePath: z.string().optional().describe('Scope search to a single note or build its outline.'),
@@ -172,6 +174,89 @@ export function createBlockRefMcpServer(ctx: McpToolContext): McpServer {
 			},
 		},
 		async (args) => runBlockCheck(ctx, args),
+	);
+
+	server.registerTool(
+		'tagList',
+		{
+			description:
+				'List controlled tag outline (with note counts and topic-page status) and registered MOC outline from outline-assistant/ (degrades gracefully if unconfigured). Set includeIssues: true to audit tag-tree.md and moc-tree.md.',
+			inputSchema: {
+				graphRoot: z
+					.string()
+					.optional()
+					.describe('Optional graph root path or unique graph folder name.'),
+				includeIssues: z
+					.boolean()
+					.optional()
+					.describe('Audit outline-assistant/tag-tree.md and moc-tree.md for issues (default false).'),
+				limit: z
+					.number()
+					.int()
+					.min(1)
+					.max(200)
+					.optional()
+					.describe('Max tags to display (default 200).'),
+			},
+		},
+		async (args) => runTagList(ctx, args),
+	);
+
+	server.registerTool(
+		'noteFind',
+		{
+			description:
+				'Discover notes across the vault using front-matter tags, registered/unregistered MOC trees (inMoc), 6-signal relations & concept bridges (relatedTo), or co-occurrence ranked keywords (query).',
+			inputSchema: {
+				query: z
+					.string()
+					.optional()
+					.describe('Space-separated short keywords (strict AND, not OR — avoid chaining synonyms).'),
+				tags: z
+					.union([z.array(z.string()), z.string()])
+					.optional()
+					.describe('Front-matter tags:: filter (array of tag names, or single tag string).'),
+				tagMode: z
+					.enum(['all', 'any'])
+					.optional()
+					.describe('Match all tags or any tag (default all).'),
+				includeChildren: z
+					.boolean()
+					.optional()
+					.describe('Expand child tags from outline-assistant/tag-tree.md (default false).'),
+				relatedTo: z
+					.string()
+					.optional()
+					.describe('Note name, path, file:// URI, or concept bridge name for relation/backlink discovery.'),
+				inMoc: z
+					.string()
+					.optional()
+					.describe('MOC page name, path, or file:// URI to browse skeleton or search inside its tree.'),
+				maxMocDepth: z
+					.number()
+					.int()
+					.min(1)
+					.max(5)
+					.optional()
+					.describe('Max MOC recursion depth (default 3).'),
+				includeContent: z
+					.boolean()
+					.optional()
+					.describe('Search note body text in addition to titles/tags (default true).'),
+				limit: z
+					.number()
+					.int()
+					.min(1)
+					.max(50)
+					.optional()
+					.describe('Max results to return (default 20).'),
+				graphRoot: z
+					.string()
+					.optional()
+					.describe('Optional graph root path or unique graph folder name.'),
+			},
+		},
+		async (args) => runNoteFind(ctx, args),
 	);
 
 	return server;

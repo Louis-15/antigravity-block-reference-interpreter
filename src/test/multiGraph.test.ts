@@ -6,8 +6,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	buildGraphDisplayNameMap,
 	findOwningGraphRoot,
 	formatMultiGraphDisplayPath,
+	isPathWithinRoot,
 	normalizeGraphKey,
 	resolveRelativeFileAcrossGraphs,
 } from '../core/multiGraph';
@@ -92,5 +94,35 @@ describe('core/multiGraph', () => {
 				'win32',
 			),
 		).toBe('[知识库] pages/a.md');
+	});
+
+	it('isPathWithinRoot 防相似前缀误伤、跨盘符与 POSIX 边界', () => {
+		expect(isPathWithinRoot('d:\\vault\\pages\\a.md', 'D:\\Vault\\', 'win32')).toBe(true);
+		expect(isPathWithinRoot('d:\\vault', 'D:\\Vault', 'win32')).toBe(true);
+		expect(isPathWithinRoot('d:\\vault2\\pages\\a.md', 'd:\\vault', 'win32')).toBe(false);
+		expect(isPathWithinRoot('e:\\vault\\pages\\a.md', 'd:\\vault', 'win32')).toBe(false);
+		expect(isPathWithinRoot('/home/u/vault/a.md', '/home/u/vault', 'linux')).toBe(true);
+		expect(isPathWithinRoot('/home/u/vault-extra/a.md', '/home/u/vault', 'linux')).toBe(false);
+	});
+
+	it('buildGraphDisplayNameMap 对同名文件夹逐级附带父目录名及盘符消歧', () => {
+		const mapWin = buildGraphDisplayNameMap(
+			['d:\\work\\notes', 'e:\\personal\\notes', 'd:\\unique'],
+			'win32',
+		);
+		expect(mapWin.get(normalizeGraphKey('d:\\work\\notes', 'win32'))).toBe('work/notes');
+		expect(mapWin.get(normalizeGraphKey('e:\\personal\\notes', 'win32'))).toBe('personal/notes');
+		expect(mapWin.get(normalizeGraphKey('d:\\unique', 'win32'))).toBe('unique');
+
+		const mapDrive = buildGraphDisplayNameMap(['D:\\notes', 'E:\\notes'], 'win32');
+		expect(mapDrive.get(normalizeGraphKey('D:\\notes', 'win32'))).toBe('D:/notes');
+		expect(mapDrive.get(normalizeGraphKey('E:\\notes', 'win32'))).toBe('E:/notes');
+
+		const mapDeep = buildGraphDisplayNameMap(
+			['/a/shared/vault', '/b/shared/vault'],
+			'linux',
+		);
+		expect(mapDeep.get(normalizeGraphKey('/a/shared/vault', 'linux'))).toBe('a/shared/vault');
+		expect(mapDeep.get(normalizeGraphKey('/b/shared/vault', 'linux'))).toBe('b/shared/vault');
 	});
 });

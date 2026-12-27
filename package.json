@@ -2,7 +2,7 @@
   "name": "antigravity-block-reference-interpreter",
   "displayName": "%blockReferenceInterpreter.displayName%",
   "description": "%blockReferenceInterpreter.description%",
-  "version": "0.1.0",
+  "version": "0.6.1",
   "publisher": "louis-15",
   "license": "MIT",
   "icon": "assets/logo.png",
@@ -171,6 +171,7 @@
           "default": [
             "logseq/**",
             ".tine-trash/**",
+            "outline-assistant/**",
             "**/bak/**",
             "**/.recycle/**",
             "**/node_modules/**",

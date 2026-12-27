@@ -8,7 +8,7 @@ import * as path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { t } from '../../core/i18n';
-import { loadMcpConfig, parseGraphRootsEnv } from '../../mcp/config';
+import { DEFAULT_EXCLUDE, loadMcpConfig, parseGraphRootsEnv } from '../../mcp/config';
 import { detectLocale, initMcpL10n } from '../../mcp/l10n';
 import { installChineseTranslator } from '../i18nStub';
 
@@ -84,7 +84,33 @@ describe('MCP config', () => {
 		const cfg = loadMcpConfig({ argv: ['--data-dir', dataDir], env: {} });
 		expect(cfg.lang).toBe('auto');
 		expect(cfg.tabSize).toBe(4);
+		expect(cfg.maxOutputChars).toBe(20000);
 		expect(cfg.graphRoots).toEqual([]);
+		expect(DEFAULT_EXCLUDE).toContain('**/outline-assistant/**');
+	});
+
+	it('maxOutputChars 支持默认值 20000、config.json 覆写与越界回退', async () => {
+		const dataDir = await makeTempDir('tine-mcp-maxchars-');
+		await fsp.writeFile(
+			path.join(dataDir, 'config.json'),
+			JSON.stringify({ maxOutputChars: 35000 }),
+			'utf8',
+		);
+		expect(loadMcpConfig({ argv: [`--data-dir=${dataDir}`], env: {} }).maxOutputChars).toBe(35000);
+
+		await fsp.writeFile(
+			path.join(dataDir, 'config.json'),
+			JSON.stringify({ maxOutputChars: 500 }),
+			'utf8',
+		);
+		expect(loadMcpConfig({ argv: [`--data-dir=${dataDir}`], env: {} }).maxOutputChars).toBe(20000);
+
+		await fsp.writeFile(
+			path.join(dataDir, 'config.json'),
+			JSON.stringify({ maxOutputChars: 999999 }),
+			'utf8',
+		);
+		expect(loadMcpConfig({ argv: [`--data-dir=${dataDir}`], env: {} }).maxOutputChars).toBe(20000);
 	});
 });
 

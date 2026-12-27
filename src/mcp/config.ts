@@ -32,6 +32,8 @@ export interface McpConfig {
 	tabSize: number;
 	/** 递归展开块引用的默认最大深度。 */
 	maxDepth: number;
+	/** 新工具（`tagList` / `noteFind`）输出字符预算上限，默认 20000。 */
+	maxOutputChars: number;
 	/** `fs.watch` 文件变更防抖时长（毫秒）。 */
 	watchDebounceMs: number;
 }
@@ -39,10 +41,11 @@ export interface McpConfig {
 /** 默认索引包含模式，与原 VS Code 扩展保持一致。 */
 export const DEFAULT_INCLUDE: readonly string[] = ['pages/**/*.md', 'journals/**/*.md'];
 
-/** 默认索引排除模式，跳过回收站、备份与常见无关目录。 */
+/** 默认索引排除模式，跳过回收站、备份、大纲助手配置目录与常见无关目录。 */
 export const DEFAULT_EXCLUDE: readonly string[] = [
 	'**/.tine-trash/**',
 	'**/logseq/bak/**',
+	'**/outline-assistant/**',
 	'**/node_modules/**',
 	'**/.git/**',
 ];
@@ -185,6 +188,7 @@ export function loadMcpConfig(options: LoadMcpConfigOptions = {}): McpConfig {
 	const exclude = readStringArray(fileCfg.exclude) ?? [...DEFAULT_EXCLUDE];
 	const tabSize = readPositiveInt(fileCfg.tabSize, 4, 1, 16);
 	const maxDepth = readPositiveInt(fileCfg.maxDepth, 4, 1, 12);
+	const maxOutputChars = readPositiveInt(fileCfg.maxOutputChars, 20000, 1000, 200000);
 	const watchDebounceMs = readPositiveInt(fileCfg.watchDebounceMs, 250, 50, 5000);
 
 	return {
@@ -195,6 +199,7 @@ export function loadMcpConfig(options: LoadMcpConfigOptions = {}): McpConfig {
 		exclude,
 		tabSize,
 		maxDepth,
+		maxOutputChars,
 		watchDebounceMs,
 	};
 }

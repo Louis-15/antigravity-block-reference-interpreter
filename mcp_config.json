@@ -14,7 +14,9 @@
         "blockFind": { "eager": true },
         "blockMakeRef": { "eager": true },
         "blockLink": { "eager": true },
-        "blockCheck": { "eager": true }
+        "blockCheck": { "eager": true },
+        "tagList": { "eager": true },
+        "noteFind": { "eager": true }
       }
     }
   }

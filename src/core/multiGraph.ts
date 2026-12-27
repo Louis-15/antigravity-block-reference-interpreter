@@ -13,6 +13,25 @@ export type RelativeFileResolveResult =
 	| { kind: 'ambiguous'; candidates: Array<{ graphRoot: string; absolutePath: string }> }
 	| { kind: 'not-found' };
 
+/** 按目标平台选择对应的 path 实现，便于在任意操作系统下测 Windows / POSIX 行为。 */
+function getPathApi(platform: NodeJS.Platform) {
+	return platform === 'win32' ? path.win32 : path.posix;
+}
+
+/** 去除非根路径末尾的斜杠/反斜杠，保留 `C:\` 或 `/`。 */
+function stripTrailingSeparators(target: string, platform: NodeJS.Platform): string {
+	const pathApi = getPathApi(platform);
+	let normalized = pathApi.normalize(target.trim());
+	const parsedRoot = pathApi.parse(normalized).root;
+	while (
+		normalized.length > parsedRoot.length &&
+		(normalized.endsWith('/') || normalized.endsWith('\\'))
+	) {
+		normalized = normalized.slice(0, -1);
+	}
+	return normalized;
+}
+
 /**
  * 把图谱根目录路径归一化为可稳定比较的 Map key。
  *
@@ -25,14 +44,26 @@ export function normalizeGraphKey(
 	root: string,
 	platform: NodeJS.Platform = process.platform,
 ): string {
-	const pathApi = platform === 'win32' ? path.win32 : path.posix;
-	let normalized = pathApi.normalize(root.trim());
-	// 去掉非根路径的末尾分隔符（保留 `C:\` 或 `/`）。
-	const parsedRoot = pathApi.parse(normalized).root;
-	while (normalized.length > parsedRoot.length && (normalized.endsWith('/') || normalized.endsWith('\\'))) {
-		normalized = normalized.slice(0, -1);
-	}
+	const normalized = stripTrailingSeparators(root, platform);
 	return platform === 'win32' ? normalized.toLowerCase() : normalized;
+}
+
+/**
+ * 判断某个路径是否位于指定根目录之内（含根目录本身）。
+ *
+ * 严禁用 `startsWith` 判定（否则 `d:\vault2\pages\a.md` 会误匹配 `d:\vault`），
+ * 必须使用 `path.relative` 并同时拦截 `..` 越界与跨盘符绝对路径。
+ */
+export function isPathWithinRoot(
+	filePath: string,
+	root: string,
+	platform: NodeJS.Platform = process.platform,
+): boolean {
+	const pathApi = getPathApi(platform);
+	const rootKey = normalizeGraphKey(root, platform);
+	const fileKey = normalizeGraphKey(filePath, platform);
+	const rel = pathApi.relative(rootKey, fileKey);
+	return rel === '' || (!rel.startsWith('..') && !pathApi.isAbsolute(rel));
 }
 
 /**
@@ -107,6 +138,87 @@ export function resolveRelativeFileAcrossGraphs(
 		return { kind: 'ambiguous', candidates };
 	}
 	return { kind: 'not-found' };
+}
+
+/**
+ * 计算每个已加载图谱的展示名称（归一化 key → 展示名）。
+ *
+ * 默认使用文件夹名（如 `notes`）；
+ * 若多个已加载图谱存在同名文件夹（如 `d:\work\notes` 与 `e:\personal\notes`），
+ * 则对冲突的图谱逐级向上附带父目录名消歧（`work/notes`、`personal/notes`），
+ * 若所有父目录名都相同（极少数不同盘符同路径场景），则回退到含盘符/根的规范路径。
+ */
+export function buildGraphDisplayNameMap(
+	roots: readonly string[],
+	platform: NodeJS.Platform = process.platform,
+): Map<string, string> {
+	const pathApi = getPathApi(platform);
+	const entries = roots.map((root) => {
+		const clean = stripTrailingSeparators(root, platform);
+		const parsed = pathApi.parse(clean);
+		const rest = clean.slice(parsed.root.length);
+		const segments = rest.split(/[\\/]+/).filter((part) => part.length > 0);
+		return {
+			key: normalizeGraphKey(root, platform),
+			clean,
+			rootPart: parsed.root.replace(/\\/g, '/'),
+			segments,
+			depth: 1,
+		};
+	});
+
+	const labelOf = (entry: (typeof entries)[number]): string => {
+		if (entry.segments.length === 0) {
+			return entry.rootPart || entry.clean.replace(/\\/g, '/');
+		}
+		const count = Math.min(entry.depth, entry.segments.length);
+		const tail = entry.segments.slice(entry.segments.length - count).join('/');
+		// 已经取到最顶层目录名但仍与其他图谱冲突时（如 `D:\notes` 与 `E:\notes`），附带盘符前缀。
+		if (entry.depth > entry.segments.length) {
+			return `${entry.rootPart}${tail}`;
+		}
+		return tail;
+	};
+
+	const compareKey = (label: string): string =>
+		platform === 'win32' ? label.toLowerCase() : label;
+
+	// 逐轮检查并仅对发生重名的项增加父目录层级，直到全部唯一或耗尽层级。
+	const maxDepth = Math.max(1, ...entries.map((entry) => entry.segments.length + 1));
+	for (let round = 0; round <= maxDepth; round++) {
+		const groups = new Map<string, typeof entries>();
+		for (const entry of entries) {
+			const groupKey = compareKey(labelOf(entry));
+			const list = groups.get(groupKey);
+			if (list) {
+				list.push(entry);
+			} else {
+				groups.set(groupKey, [entry]);
+			}
+		}
+
+		let widened = false;
+		for (const group of groups.values()) {
+			if (group.length <= 1) {
+				continue;
+			}
+			for (const entry of group) {
+				if (entry.depth <= entry.segments.length) {
+					entry.depth += 1;
+					widened = true;
+				}
+			}
+		}
+		if (!widened) {
+			break;
+		}
+	}
+
+	const result = new Map<string, string>();
+	for (const entry of entries) {
+		result.set(entry.key, labelOf(entry));
+	}
+	return result;
 }
 
 /**

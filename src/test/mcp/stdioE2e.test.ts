@@ -1,7 +1,7 @@
 /**
  * MCP Server Stdio 端到端测试：
  * 真正启动打包产物 `dist/mcp-server.cjs` 子进程，通过官方 StdioClientTransport
- * 验证握手、8 工具注册列表以及真实工具调用（同时确保 stdout 零杂音）。
+ * 验证握手、10 工具注册列表以及真实工具调用（同时确保 stdout 零杂音）。
  */
 
 import * as fs from 'node:fs';
@@ -22,7 +22,7 @@ afterEach(async () => {
 });
 
 describe('MCP Stdio E2E', () => {
-	it('启动 dist/mcp-server.cjs 完成握手并列出/调用 8 个工具', async () => {
+	it('启动 dist/mcp-server.cjs 完成握手并列出/调用 10 个工具', async () => {
 		const bundlePath = path.resolve(__dirname, '../../../dist/mcp-server.cjs');
 		expect(fs.existsSync(bundlePath)).toBe(true);
 
@@ -35,7 +35,7 @@ describe('MCP Stdio E2E', () => {
 		await fsp.writeFile(path.join(graphRoot, 'logseq', 'config.edn'), '{}', 'utf8');
 		await fsp.writeFile(
 			path.join(graphRoot, 'pages', 'hello.md'),
-			`- 端到端测试块\n  id:: ${uuid}\n  - 子节点内容\n`,
+			`tags:: 端到端标签\n\n- 端到端测试块\n  id:: ${uuid}\n  - 子节点内容\n`,
 			'utf8',
 		);
 
@@ -68,6 +68,8 @@ describe('MCP Stdio E2E', () => {
 				'blockNewId',
 				'blockNote',
 				'blockRef',
+				'noteFind',
+				'tagList',
 			]);
 
 			const callRes = await client.callTool({
@@ -78,6 +80,25 @@ describe('MCP Stdio E2E', () => {
 			const text = content.map((item) => item.text ?? '').join('\n');
 			expect(text).toContain('端到端测试块');
 			expect(text).toContain('子节点内容');
+
+			// 端到端调用新增的 tagList 与 noteFind
+			const tagRes = await client.callTool({
+				name: 'tagList',
+				arguments: {},
+			});
+			const tagText = (tagRes.content as Array<{ type: string; text?: string }>)
+				.map((item) => item.text ?? '')
+				.join('\n');
+			expect(tagText).toContain('端到端标签');
+
+			const findRes = await client.callTool({
+				name: 'noteFind',
+				arguments: { query: '端到端测试块' },
+			});
+			const findText = (findRes.content as Array<{ type: string; text?: string }>)
+				.map((item) => item.text ?? '')
+				.join('\n');
+			expect(findText).toContain('hello');
 		} finally {
 			await client.close();
 		}

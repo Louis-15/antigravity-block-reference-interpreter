@@ -123,3 +123,84 @@ export function findUuidInOtherGraphs(
 	}
 	return hits;
 }
+
+/** `resolveScopedGraphsForMcp` 的返回结果。 */
+export type ScopedGraphsResult = { graphs: FsIndexService[] } | { error: string };
+
+/**
+ * 为 `tagList` / `noteFind` 解析作用域图谱列表，规避纯图谱名在 `cwd` 位于另一图谱内时的误路由陷阱。
+ *
+ * 背景说明：
+ * `GraphManager.ensureGraphs("VaultB")` 会先对 `"VaultB"` 调用 `path.resolve("VaultB")`
+ * 再调用 `detectGraphRoot` 向上爬父目录；若当前 `process.cwd()` 恰好落在 `VaultA` 内，
+ * 传纯图谱名 `"VaultB"` 会被错误路由到 `VaultA`。
+ *
+ * 路由策略：
+ * 1. 先无参 `await manager.ensureGraphs()` 完成初始加载、共享发现文件与节流 roots 同步；
+ * 2. 若未传 `graphRoot` → 直接返回全部已加载图谱；
+ * 3. 若 `graphRoot` 为纯单段名称（不含 `/`、`\`、`:` 且不以 `.` 开头）→
+ *    只在 `manager.getGraphs()` 中按 `path.basename` 大小写无关匹配（唯一命中 / 冲突报错 / 未找到报错）；
+ * 4. 若 `graphRoot` 为路径或 `file://` URI → 调用 `await manager.ensureGraphs(trimmed)` 支持自动纳管。
+ */
+export async function resolveScopedGraphsForMcp(
+	manager: GraphManager,
+	graphRoot?: string,
+): Promise<ScopedGraphsResult> {
+	await manager.ensureGraphs();
+
+	const trimmed = typeof graphRoot === 'string' ? graphRoot.trim() : '';
+	if (!trimmed) {
+		return { graphs: manager.getGraphs() };
+	}
+
+	const isPureName = !/[\\/:]/.test(trimmed) && !trimmed.startsWith('.');
+	if (isPureName) {
+		const loaded = manager.getGraphs();
+		const targetLower = trimmed.toLowerCase();
+		const matches = loaded.filter(
+			(graph) => path.basename(graph.graphRoot).toLowerCase() === targetLower,
+		);
+		if (matches.length === 1) {
+			return { graphs: matches };
+		}
+		if (matches.length > 1) {
+			const list = matches.map((g) => `  - ${g.graphRoot}`).join('\n');
+			return {
+				error: t(
+					'"{0}" matches notes in multiple graphs. Please pass `graphRoot` to disambiguate:\n{1}',
+					trimmed,
+					list,
+				),
+			};
+		}
+		if (loaded.length === 0) {
+			return { error: t('No Tine graph is currently indexed.') };
+		}
+		return {
+			error: t(
+				'Graph root "{0}" is not loaded. Currently indexed graph roots:\n  - {1}',
+				trimmed,
+				loaded.map((g) => g.graphRoot).join('\n  - '),
+			),
+		};
+	}
+
+	// 路径或 file:// URI：允许未登记合法图谱自动纳管。
+	const resolved = await manager.ensureGraphs(trimmed);
+	if (resolved.length > 0) {
+		return { graphs: resolved };
+	}
+	const loaded = manager.getGraphs();
+	if (loaded.length === 0) {
+		return {
+			error: t('No Tine graph is currently indexed.'),
+		};
+	}
+	return {
+		error: t(
+			'Graph root "{0}" is not loaded. Currently indexed graph roots:\n  - {1}',
+			trimmed,
+			loaded.map((g) => g.graphRoot).join('\n  - '),
+		),
+	};
+}
