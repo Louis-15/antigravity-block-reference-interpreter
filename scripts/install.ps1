@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Antigravity Block Reference Interpreter 本地一键安装脚本。
 .DESCRIPTION

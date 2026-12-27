@@ -34,7 +34,7 @@ import { runTagList } from './tools/tagList';
 export function createBlockRefMcpServer(ctx: McpToolContext): McpServer {
 	const server = new McpServer({
 		name: 'tine-block-ref',
-		version: '0.6.1',
+		version: '0.6.2',
 	});
 
 	server.registerTool(
@@ -249,7 +249,7 @@ export function createBlockRefMcpServer(ctx: McpToolContext): McpServer {
 					.min(1)
 					.max(50)
 					.optional()
-					.describe('Max results to return (default 20).'),
+					.describe('Max results to return (default 20, max 50).'),
 				graphRoot: z
 					.string()
 					.optional()

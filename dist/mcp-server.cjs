@@ -23882,7 +23882,9 @@ var bundle_l10n_zh_cn_default = {
   "Did you mean tag(s): {0}?": "\u4F60\u662F\u4E0D\u662F\u60F3\u67E5\u6807\u7B7E\uFF1A{0}\uFF1F",
   "Partial matches (consider splitting Chinese terms with spaces):": "\u4EC5\u547D\u4E2D\u90E8\u5206\u8BCD\u7684\u5019\u9009\uFF08\u5EFA\u8BAE\u7528\u7A7A\u683C\u62C6\u77ED\u8BCD\uFF09\uFF1A",
   "({0} more note(s) matched only via ancestor MOC name; add keywords to narrow down.)": "\uFF08\u53E6\u6709 {0} \u7BC7\u4EC5\u56E0\u7956\u5148\u76EE\u5F55\u540D\u7EE7\u627F\u547D\u4E2D\uFF0C\u5EFA\u8BAE\u52A0\u8BCD\u7F29\u5708\u6216\u67E5\u770B\u76EE\u5F55\u9AA8\u67B6\u3002\uFF09",
-  "(output exceeded the {0} character limit; try lowering `limit` or adding filters)": "\uFF08\u8F93\u51FA\u8D85\u8FC7 {0} \u5B57\u7B26\u4E0A\u9650\uFF0C\u5DF2\u6309\u5B8C\u6574\u6761\u76EE\u6536\u53E3\uFF1B\u53EF\u8C03\u5C0F `limit` \u6216\u589E\u52A0\u7B5B\u9009\u6761\u4EF6\uFF09"
+  "(output exceeded the {0} character limit; try lowering `limit` or adding filters)": "\uFF08\u8F93\u51FA\u8D85\u8FC7 {0} \u5B57\u7B26\u4E0A\u9650\uFF0C\u5DF2\u6309\u5B8C\u6574\u6761\u76EE\u6536\u53E3\uFF1B\u53EF\u8C03\u5C0F `limit` \u6216\u589E\u52A0\u7B5B\u9009\u6761\u4EF6\uFF09",
+  "Unregistered tags: 0": "\u672A\u767B\u8BB0\u6807\u7B7E\uFF1A0",
+  "Missing pages in moc-tree.md: 0": "moc-tree.md \u4E2D\u4E0D\u5B58\u5728\u7684\u76EE\u5F55\u9875\uFF1A0"
 };
 
 // src/core/i18n.ts
@@ -28987,11 +28989,10 @@ function renderTagList(result, options = {}) {
     for (const info of result.mocCounts.values()) {
       mocByNameKey.set(toTagKey(info.display), info);
     }
-    if (result.mocTree.indexPage) {
-      const idxInfo = mocByNameKey.get(toTagKey(result.mocTree.indexPage));
-      lines.push(
-        `- ${result.mocTree.indexPage} (${idxInfo?.validCount ?? 0}) [${t("index")}]`
-      );
+    const idxKey = result.mocTree.indexPage ? toTagKey(result.mocTree.indexPage) : void 0;
+    if (result.mocTree.indexPage && idxKey && !result.mocTree.roots.includes(idxKey)) {
+      const idxInfo = mocByNameKey.get(idxKey);
+      lines.push(`- ${result.mocTree.indexPage} (${idxInfo?.validCount ?? 0}) [${t("index")}]`);
     }
     const mocLines = renderOutlineListTree(result.mocTree, (display, key) => {
       const info = mocByNameKey.get(key);
@@ -29019,6 +29020,8 @@ function appendAuditLines(lines, result) {
     if (ta.unregisteredTags.length > 0) {
       hasIssue = true;
       lines.push(`- ${t("Unregistered tags ({0}): {1}", ta.unregisteredTags.length, ta.unregisteredTags.map((x) => `${x.tag}(${x.count})`).join(", "))}`);
+    } else {
+      lines.push(`- ${t("Unregistered tags: 0")}`);
     }
     if (ta.danglingTreeTags.length > 0) {
       hasIssue = true;
@@ -29050,6 +29053,8 @@ function appendAuditLines(lines, result) {
     if (ma.missingMocPages.length > 0) {
       hasIssue = true;
       lines.push(`- ${t("Missing pages in moc-tree.md ({0}): {1}", ma.missingMocPages.length, ma.missingMocPages.join(", "))}`);
+    } else {
+      lines.push(`- ${t("Missing pages in moc-tree.md: 0")}`);
     }
     if (ma.treeCycles.length > 0) {
       hasIssue = true;
@@ -29540,7 +29545,7 @@ async function runTagList(ctx, input) {
 function createBlockRefMcpServer(ctx) {
   const server = new McpServer({
     name: "tine-block-ref",
-    version: "0.6.1"
+    version: "0.6.2"
   });
   server.registerTool(
     "blockRef",
@@ -29692,7 +29697,7 @@ function createBlockRefMcpServer(ctx) {
         inMoc: external_exports.string().optional().describe("MOC page name, path, or file:// URI to browse skeleton or search inside its tree."),
         maxMocDepth: external_exports.number().int().min(1).max(5).optional().describe("Max MOC recursion depth (default 3)."),
         includeContent: external_exports.boolean().optional().describe("Search note body text in addition to titles/tags (default true)."),
-        limit: external_exports.number().int().min(1).max(50).optional().describe("Max results to return (default 20)."),
+        limit: external_exports.number().int().min(1).max(50).optional().describe("Max results to return (default 20, max 50)."),
         graphRoot: external_exports.string().optional().describe("Optional graph root path or unique graph folder name.")
       }
     },
